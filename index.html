@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROT · 헬스장 회원 경험과 운영, 1회 PT 판매</title>
+<meta name="description" content="회원은 앱으로 PT를 예약하고 수업 기록을 다시 봅니다. 대표님은 문의와 공지를 관리자 웹에서 챙기고, 트레이너의 빈 시간은 1회 PT 판매로 이어집니다.">
+<meta name="theme-color" content="#FAFAFA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prot.co.kr/">
+<meta property="og:title" content="PROT 프로티">
+<meta property="og:description" content="PT 예약부터 운동 기록까지, PROT 하나로">
+<meta property="og:image" content="https://prot.co.kr/images/url-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/app-icon-member.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- font from a CDN: loaded without blocking the page; until it arrives, or if it never does, the device's own Korean font is used -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/home/style.css">
+<link rel="stylesheet" href="assets/home/fx.css">
+<link rel="stylesheet" href="assets/home/below.css">
+<link rel="stylesheet" href="assets/home/extras.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('prot-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');r.classList.add('js-anim','is-loading');window.__reelFail=setTimeout(function(){r.classList.remove('is-loading');r.classList.add('is-ready')},3000)})()</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-half loader-t"></div>
+  <div class="loader-half loader-b"></div>
+  <i class="loader-line"></i>
+  <div class="loader-white">
+    <div class="loader-inner">
+      <div class="lift">
+        <span class="lift-rod"></span>
+        <i class="plate p3 pl"></i><i class="plate p2 pl"></i><i class="plate p1 pl"></i>
+        <i class="plate p1 pr"></i><i class="plate p2 pr"></i><i class="plate p3 pr"></i>
+        <i class="clip cl"></i><i class="clip cr"></i>
+      </div>
+      <div class="odo">
+        <span class="odo-col"><span class="odo-strip" data-n="2"><b>0</b><b>1</b></span></span>
+        <span class="odo-col"><span class="odo-strip" data-n="11"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></span></span>
+        <span class="odo-col"><span class="odo-strip" data-n="11"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></span></span>
+        <span class="odo-unit">%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav-pill">
+    <a class="logo" href="#hero" aria-label="PROT 처음으로"><img src="images/wordmark-dark.png" alt="PROT" width="800" height="158"></a>
+    <details class="menu" open>
+      <summary aria-label="메뉴 열기"></summary>
+      <nav class="menu-panel" aria-label="주요 메뉴"><a href="#member">기능 소개</a><a href="#pricing">요금제</a><a href="#contact">고객지원</a></nav>
+    </details>
+    <button type="button" class="theme-btn" aria-label="어두운 화면으로 바꾸기"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<script>(function(){var m=document.querySelector('.menu');if(m&&innerWidth<900)m.removeAttribute('open')})()</script>
+
+<div class="pbar" aria-hidden="true"><i></i></div>
+<nav class="rail" aria-label="페이지 위치">
+  <ol>
+    <li><a href="#hero"><i aria-hidden="true"></i><span>처음</span></a></li>
+    <li><a href="#problem"><i aria-hidden="true"></i><span>운영 고민</span></a></li>
+    <li><a href="#member"><i aria-hidden="true"></i><span>회원 앱</span></a></li>
+    <li><a href="#pt"><i aria-hidden="true"></i><span>1회 PT</span></a></li>
+    <li><a href="#trainer"><i aria-hidden="true"></i><span>트레이너 앱</span></a></li>
+    <li><a href="#admin"><i aria-hidden="true"></i><span>관리자 웹</span></a></li>
+    <li><a href="#turn"><i aria-hidden="true"></i><span>세 화면</span></a></li>
+    <li><a href="#optional"><i aria-hidden="true"></i><span>앱 선택</span></a></li>
+    <li><a href="#pricing"><i aria-hidden="true"></i><span>요금제</span></a></li>
+    <li><a href="#start"><i aria-hidden="true"></i><span>도입 절차</span></a></li>
+    <li><a href="#faq"><i aria-hidden="true"></i><span>자주 묻는 질문</span></a></li>
+    <li><a href="#contact"><i aria-hidden="true"></i><span>상담</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- Reel: hero + problem + member + 1회 PT + trainer + admin. Desktop pins this stage; small screens read it as a plain stack. -->
+  <section class="reel" aria-label="PROT 소개">
+    <div class="reel-stage">
+
+      <div class="reel-dark" aria-hidden="true"></div>
+      <div class="reel-light" aria-hidden="true"></div>
+      <div class="reel-glow" aria-hidden="true"></div>
+
+      <div class="device" aria-hidden="true">
+        <div class="device-shadow"></div>
+        <div class="device-tag">
+          <span data-tag="member"><img src="images/app-icon-member.png" alt="" width="512" height="512">회원 앱</span>
+          <span data-tag="trainer"><img src="images/app-icon-trainer.png" alt="" width="512" height="512" loading="lazy">트레이너 앱</span>
+        </div>
+        <div class="device-enter"><div class="device-rig"><div class="device-tilt"><div class="device-float">
+          <div class="device-body">
+            <i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i>
+            <div class="d-back"><img src="images/wordmark-white.png" alt="" width="800" height="158" loading="lazy"></div>
+            <div class="d-front">
+              <div class="d-screen">
+                <div class="scr scr-member"><img src="images/screen-member-home.png" alt="" width="416" height="900"></div>
+
+                <div class="scr scr-pt">
+                  <div class="pts pts-a">
+                    <div class="ps-head"><b>일정</b><span>이번 주</span></div>
+                    <ul class="pa-legend"><li class="lg-free">가능</li><li class="lg-busy">마감</li></ul>
+                    <div class="pa-grid">
+                      <span></span><span class="pa-d">월</span><span class="pa-d">화</span><span class="pa-d">수</span><span class="pa-d">목</span><span class="pa-d">금</span>
+                      <span class="pa-t">10</span><span class="c busy"></span><span class="c"></span><span class="c busy"></span><span class="c"></span><span class="c busy"></span>
+                      <span class="pa-t">12</span><span class="c"></span><span class="c busy"></span><span class="c"></span><span class="c busy"></span><span class="c"></span>
+                      <span class="pa-t">14</span><span class="c busy"></span><span class="c target"><i class="tap"></i><em>가능</em></span><span class="c"></span><span class="c"></span><span class="c busy"></span>
+                      <span class="pa-t">16</span><span class="c"></span><span class="c"></span><span class="c busy"></span><span class="c free"><em>가능</em></span><span class="c"></span>
+                    </div>
+                    <p class="pa-hint swap"><span class="before">빈 칸을 눌러 가능 시간으로 엽니다.</span><span class="after">화 14:00, 회원에게 열렸습니다.</span></p>
+                    <div class="pa-sum"><span>이번 주 열린 시간</span><b class="swap"><span class="before">1개</span><span class="after">2개</span></b></div>
+                    <div class="ps-tab"><span>홈</span><span>회원</span><span class="on">일정</span><span>소식</span><span>마이</span></div>
+                  </div>
+                  <div class="pts pts-b">
+                    <div class="ps-head"><b>우리 센터</b><span>1회 PT</span></div>
+                    <div class="pb-card">
+                      <p class="pb-k">1회 PT</p>
+                      <p class="pb-name">김코치 · 50분</p>
+                      <p class="pb-price">55,000원 <small>(예시)</small></p>
+                      <p class="pb-when">예약할 시간</p>
+                      <div class="pb-chips"><span class="chip chip-sel">화 14:00</span><span class="chip">목 16:00</span></div>
+                      <div class="pb-cta swap"><span class="before">예약 요청</span><span class="after">요청을 보냈습니다</span></div>
+                    </div>
+                    <p class="pb-sub">트레이너가 열어 둔 시간만 보입니다.</p>
+                    <div class="ps-tab"><span>홈</span><span class="on">트레이너</span><span>소식</span><span>마이</span></div>
+                  </div>
+                  <div class="pts pts-c">
+                    <div class="pc-toast"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg><b>새 예약 요청 1건</b><span>1회 PT · 화 14:00 · 회원 A(예시)</span></div>
+                    <div class="ps-head"><b>홈</b><span>오늘</span></div>
+                    <div class="pc-rows">
+                      <div><b>10:00</b><span>PT 50분 · 회원 B</span></div>
+                      <div><b>13:00</b><span>PT 50분 · 회원 C</span></div>
+                      <div><b>19:00</b><span>PT 50분 · 회원 D</span></div>
+                      <div><b>20:00</b><span>PT 50분 · 회원 E</span></div>
+                    </div>
+                    <div class="ps-tab"><span class="on">홈</span><span>회원</span><span>일정</span><span>소식</span><span>마이</span></div>
+                  </div>
+                </div>
+
+                <div class="scr scr-trainer">
+                  <img class="tr-home" src="images/screen-trainer-home.png" alt="" width="720" height="1558" loading="lazy">
+                </div>
+
+                <div class="scr-off"></div>
+              </div>
+              <span class="d-island"></span>
+            </div>
+          </div>
+          <div class="d-chip d-chip--toast"><div class="d-chip-in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg><b>새 예약 요청 1건</b><span>1회 PT · 화 14:00</span></div></div>
+          <div class="d-chip d-chip--check"><div class="d-chip-in"><i>체크인</i><b>출석이 기록됐습니다</b></div></div>
+          <div class="d-chip d-chip--notice"><div class="d-chip-in"><i>공지</i><b>락커룸 정기 청소 일정</b></div></div>
+        </div></div></div></div>
+        <p class="device-cap">예시 화면입니다</p>
+      </div>
+
+      <div class="reel-nav" aria-label="소개 장면 이동">
+        <button type="button" data-go="member">회원<span><i></i></span></button>
+        <button type="button" data-go="pt">1회 PT<span><i></i></span></button>
+        <button type="button" data-go="trainer">트레이너<span><i></i></span></button>
+        <button type="button" data-go="admin">대표<span><i></i></span></button>
+      </div>
+
+      <!-- Hero -->
+      <div class="ch ch--hero" id="hero">
+        <div class="ch-main">
+          <h1>
+            <span class="ln" style="--i:0"><span>우리 헬스장 정보를</span></span>
+            <span class="ln" style="--i:1"><span>언제 어디서든,</span></span>
+            <span class="ln" style="--i:2"><span>한곳에서.</span></span>
+          </h1>
+          <p class="hero-sub">프로티는 회원 앱, 트레이너 앱, 관리자 웹을 함께 쓰는 헬스장 전용 앱 서비스입니다. 회원은 출석, 센터 소식, 문의, PT 예약을 휴대폰에서 확인합니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#pricing">요금제 보기</a>
+            <a class="btn btn-line" href="#contact">상담 신청</a>
+          </div>
+          <p class="proof">1개 지점 <b>월 159,000원</b>, 부가세 별도입니다. 7일 안에 이용 이력이 없으면 전액 환불합니다.</p>
+          <p class="scroll-hint" aria-hidden="true"><i></i>스크롤하면 화면이 넘어갑니다</p>
+        </div>
+        <figure class="ch-shot">
+          <div class="mini-phone"><img src="images/screen-member-home.png" alt="PROT 회원 앱 홈 예시 화면" width="416" height="900"></div>
+          <figcaption class="caption">예시 화면입니다</figcaption>
+        </figure>
+      </div>
+
+      <!-- Problem -->
+      <article class="ch ch--problem" id="problem">
+        <div class="ch-main">
+          <h2 class="title"><span class="ln"><span>예약은 카톡에,</span></span> <span class="ln"><span>공지는 단체방에.</span></span> <span class="ln"><span>흩어져 있지 않습니까?</span></span></h2>
+          <p class="lead" data-f>회원은 집에서 다음 PT 시간을 확인하고, 출근길에 센터 공지를 봅니다. 그런데 예약, 공지, 문의가 저마다 다른 곳에 있습니다.</p>
+        </div>
+        <ul class="ch-side notes">
+          <li class="note"><h3>흩어진 예약과 공지</h3><p>예약은 카톡으로 잡고, 공지는 단체방에서 찾습니다. 회원 입장에선 확인할 곳이 너무 많습니다.</p></li>
+          <li class="note"><h3>대표님이 놓치기 쉬운 운영 정보</h3><p>상담 요청은 데스크 메모에, 회원 문의는 트레이너 휴대폰에 남습니다. 대표님이 알게 될 땐 이미 늦을 때가 있습니다.</p></li>
+          <li class="note"><h3>매출로 이어지지 못하는 빈 시간</h3><p>오후 2시가 비어 있어도 회원은 그걸 모릅니다. 알릴 방법이 없으면 빈 시간은 그대로 지나갑니다.</p></li>
+        </ul>
+      </article>
+
+      <!-- Member app -->
+      <article class="ch ch--member" id="member">
+        <div class="ch-main">
+          <h2 class="title"><span class="ln"><span>회원은 궁금한 걸</span></span> <span class="ln"><span>앱에서 바로</span></span> <span class="ln"><span>확인합니다.</span></span></h2>
+          <p class="lead" data-f>PROT 회원 앱 하나면 체크인부터 지난 수업일지까지 다 들어 있습니다. 데스크에 물어보지 않아도 됩니다.</p>
+        </div>
+        <div class="ch-side">
+          <dl class="feats">
+            <div data-f><dt>출석 체크인과 이용 정보</dt><dd>센터에 오면 앱으로 체크인하고, 출석이 쌓일수록 칭호가 올라갑니다.</dd></div>
+            <div data-f><dt>1회 PT 상품과 예약</dt><dd>트레이너가 열어 둔 시간과 1회 PT 상품을 보고 바로 예약합니다.</dd></div>
+            <div data-f><dt>수업일지와 피드백</dt><dd>운동 기록과 트레이너 코멘트를 수업이 끝난 뒤에도 다시 볼 수 있습니다.</dd></div>
+            <div data-f><dt>센터 소식과 문의</dt><dd>공지와 이벤트를 놓치지 않고, 문의와 상담 신청을 앱으로 남깁니다. 말하기 어려운 건 익명으로도 남길 수 있습니다.</dd></div>
+          </dl>
+        </div>
+        <figure class="ch-shot">
+          <div class="shot-card"><img src="images/store-member-hero.jpg" alt="PROT 회원 앱 소개와 홈 예시 화면" width="647" height="1400" loading="lazy"></div>
+          <figcaption class="caption">예시 화면입니다</figcaption>
+        </figure>
+      </article>
+
+      <!-- 1회 PT -->
+      <article class="ch ch--pt" id="pt">
+        <div class="ch-main">
+          <h2 class="title"><span class="ln"><span>트레이너의 빈 시간,</span></span> <span class="ln"><span>새로운 PT 판매로</span></span> <span class="ln"><span>연결합니다.</span></span></h2>
+          <p class="lead" data-f>1회 PT는 회원이 한 번씩 예약하는 PT 상품입니다. 트레이너가 가능한 시간과 상품을 올려 두면, 회원이 앱에서 보고 예약합니다.</p>
+        </div>
+        <div class="ch-side">
+          <ol class="pt-steps" data-f>
+            <li><span class="n">01</span><div><h3>가능 시간 등록</h3><p>트레이너가 일정 화면에서 비는 시간을 눌러 표시합니다. 표시한 시간은 회원에게 예약할 수 있는 시간으로 보입니다.</p></div></li>
+            <li><span class="n">02</span><div><h3>회원 앱에 1회 PT 상품 표시</h3><p>만들어 둔 1회 PT 상품이 회원 앱에 보입니다. 상품 이름, 시간, 금액이 한 카드에 담깁니다.</p></div></li>
+            <li><span class="n">03</span><div><h3>회원이 상품과 시간을 골라 예약</h3><p>회원이 상품과 원하는 시간을 고르고 예약을 요청합니다.</p></div></li>
+            <li><span class="n">04</span><div><h3>트레이너 예약 확인</h3><p>들어온 요청은 트레이너 홈 화면에 알림으로 뜨고, 바로 확인할 수 있습니다.</p></div></li>
+          </ol>
+          <p class="fine" data-f>화면의 금액은 설명을 위한 예시입니다.</p>
+        </div>
+        <figure class="ch-shot">
+          <div class="pt-mini">
+            <p class="pb-k">1회 PT</p>
+            <p class="pb-name">김코치 · 50분</p>
+            <p class="pb-price">55,000원 <small>(예시)</small></p>
+            <p class="pb-when">예약할 시간</p>
+            <div class="pb-chips"><span class="chip is-on">화 14:00</span><span class="chip">목 16:00</span></div>
+            <div class="pb-cta">예약 요청</div>
+          </div>
+          <figcaption class="caption">예시 화면입니다</figcaption>
+        </figure>
+      </article>
+
+      <!-- Trainer app: a second phone glides out from behind the first -->
+      <article class="ch ch--trainer" id="trainer">
+        <div class="ch-main">
+          <h2 class="title"><span class="ln"><span>트레이너는 앱에서</span></span> <span class="ln"><span>오늘 일정과</span></span> <span class="ln"><span>새 예약 요청을 봅니다.</span></span></h2>
+          <p class="lead" data-f>대표님이 알려 준 헬스장 가입 코드를 앱에 입력하면 우리 센터 트레이너로 들어옵니다.</p>
+        </div>
+        <div class="ch-side">
+          <ol class="pt-steps pop-steps" data-f>
+            <li class="has-lift"><span class="n">01</span><div><h3>오늘 일정</h3><p>오늘 잡힌 PT와 새로 들어온 예약 요청을 홈 첫 화면에서 확인합니다.</p></div><i class="crop crop-m" aria-hidden="true" style="--img:url(/images/screen-trainer-home.png);--iw:720;--ih:1558;--x:36;--y:372;--w:648;--h:498"></i></li>
+            <li class="has-lift"><span class="n">02</span><div><h3>가능 시간 등록</h3><p>일정 화면에서 비는 시간을 표시해 회원에게 엽니다.</p></div><i class="crop crop-m" aria-hidden="true" style="--img:url(/images/screen-trainer-schedule.png);--iw:720;--ih:1558;--x:36;--y:240;--w:648;--h:460"></i></li>
+            <li class="plain"><span class="n">03</span><div><h3>수업일지</h3><p>운동 기록과 코멘트를 남기면 회원이 수업 뒤에도 다시 봅니다.</p></div></li>
+          </ol>
+        </div>
+        <figure class="ch-shot">
+          <div class="duo">
+            <div class="mini-phone duo-a"><img src="images/screen-trainer-home.png" alt="PROT 트레이너 앱 홈 예시 화면" width="720" height="1558" loading="lazy"></div>
+            <div class="mini-phone duo-b"><img src="images/screen-trainer-schedule.png" alt="PROT 트레이너 앱 일정 예시 화면" width="720" height="1558" loading="lazy"></div>
+          </div>
+          <figcaption class="caption">예시 화면입니다</figcaption>
+        </figure>
+      </article>
+
+      <!-- Admin: the owner's screen rises on the right, as in C2 -->
+      <article class="ch ch--admin" id="admin">
+        <div class="ch-main">
+          <h2 class="title"><span class="ln"><span>관리자 웹 하나만 열면,</span></span> <span class="ln"><span>오늘 챙길 문의와 상담이</span></span> <span class="ln"><span>보입니다.</span></span></h2>
+          <p class="lead" data-f>관리자 웹에서 회원·트레이너 현황과 아직 답하지 않은 문의를 한눈에 확인합니다.</p>
+        </div>
+        <div class="ch-side">
+          <ol class="pt-steps pop-steps" data-f>
+            <li class="has-lift"><span class="n">01</span><div><h3>운영 현황</h3><p>앱 이용 회원과 PT 등록 현황이 첫 화면에 떠 있습니다.</p></div><i class="crop crop-m" aria-hidden="true" style="--img:url(/images/screen-admin-dashboard.png);--iw:1440;--ih:960;--x:268;--y:147;--w:572;--h:133"></i></li>
+            <li class="has-lift"><span class="n">02</span><div><h3>상담·문의</h3><p>상담 신청에 시간과 목적이 적혀 옵니다. 답하지 않은 문의만 따로 모아 봅니다.</p></div><i class="crop crop-m" aria-hidden="true" style="--img:url(/images/screen-admin-dashboard.png);--iw:1440;--ih:960;--x:280;--y:300;--w:530;--h:250"></i></li>
+            <li class="plain"><span class="n">03</span><div><h3>회원·트레이너 관리</h3><p>회원 정보를 수정하고 메시지를 보냅니다. 트레이너별 PT 시간표를 봅니다.</p></div></li>
+            <li class="plain"><span class="n">04</span><div><h3>공지·이벤트</h3><p>글을 올리기 전에 회원 앱에서 어떻게 보일지 먼저 봅니다.</p></div></li>
+            <li class="plain"><span class="n">05</span><div><h3>이용권 만료 예정 회원</h3><p>상태별로 좁혀 상담할 회원을 찾습니다.</p></div></li>
+          </ol>
+        </div>
+        <figure class="ch-shot">
+          <div class="ad-m" role="img" aria-label="관리자 웹 대시보드 예시 화면"><div class="d-bar"><i></i><i></i><i></i><span>PROT Admin</span></div><div class="ad-tiles"><p><small>앱 이용중 회원</small><b>312명</b><em>+9명 지난달 대비</em></p><p><small>미응답 문의</small><b>2건</b><em>답하지 않은 문의</em></p></div><div class="ad-rows"><p><b>회원 A</b><span>5층 샤워실 온수가 미지근해요.</span><small>30분</small></p><p><b>회원 B</b><span>PT 상담은 어떻게 하나요?</span><small>2시간 전</small></p></div></div>
+          <figcaption class="caption">예시 화면입니다</figcaption>
+        </figure>
+      </article>
+
+      <!-- Turntable: the three screens on one turntable -->
+      <article class="ch ch--turn" id="turn" aria-labelledby="turn-title">
+        <div class="ch-main">
+          <h2 class="title" id="turn-title"><span class="ln"><span>세 화면이</span></span> <span class="ln"><span>한 팀으로 움직입니다.</span></span></h2>
+          <p class="lead" data-f>화면을 끌어서 돌려 보거나, 아래 버튼으로 바꿔 볼 수 있습니다.</p>
+        </div>
+        <ul class="turn-list" data-f>
+          <li class="turn-card" data-i="0"><i class="crop turn-fig" aria-hidden="true" style="--img:url(/images/screen-member-home.png);--iw:416;--ih:900;--x:0;--y:60;--w:416;--h:333"></i><div class="tc-t"><p class="pb-k">회원 앱</p><h3>체크인부터 수업일지까지</h3></div><p>출석 체크인, 1회 PT 예약, 수업일지를 회원 앱 하나에서 봅니다.</p></li>
+          <li class="turn-card" data-i="1"><i class="crop turn-fig" aria-hidden="true" style="--img:url(/images/screen-trainer-schedule.png);--iw:720;--ih:1558;--x:0;--y:90;--w:720;--h:576"></i><div class="tc-t"><p class="pb-k">트레이너 앱</p><h3>오늘 일정과 예약 요청</h3></div><p>오늘 일정과 새 예약 요청을 확인하고, 비는 시간을 회원에게 엽니다.</p></li>
+          <li class="turn-card" data-i="2"><i class="crop turn-fig" aria-hidden="true" style="--img:url(/images/screen-admin-dashboard.png);--iw:1440;--ih:960;--x:120;--y:0;--w:1200;--h:960"></i><div class="tc-t"><p class="pb-k">관리자 웹</p><h3>문의와 운영 현황</h3></div><p>문의와 상담, 운영 현황을 관리자 웹 하나에서 챙깁니다.</p></li>
+        </ul>
+        <div class="turn-drag" aria-hidden="true"></div>
+        <p class="turn-hint" aria-hidden="true">끌어서 돌려 볼 수 있습니다</p>
+        <div class="turn-tabs" role="group" aria-label="화면 고르기">
+          <i class="tab-pill" aria-hidden="true"></i>
+          <button type="button" data-i="0" aria-pressed="true">회원</button>
+          <button type="button" data-i="1" aria-pressed="false">트레이너</button>
+          <button type="button" data-i="2" aria-pressed="false">대표님</button>
+        </div>
+      </article>
+
+      <!-- The app is optional: the devices leave the stage, two equal cards -->
+      <article class="ch ch--optional" id="optional" aria-labelledby="optional-title">
+        <div class="ch-main">
+          <h2 class="title" id="optional-title"><span class="ln"><span>앱은 필수가 아닙니다.</span></span> <span class="ln"><span>머신처럼, 원하는 회원만 쓰면 됩니다.</span></span></h2>
+        </div>
+        <ul class="op-cards">
+          <li class="op-card" data-f><h3>앱을 쓰는 회원</h3><p>올 때마다 체크인하고, 소식과 문의는 휴대폰으로.</p></li>
+          <li class="op-card" data-f><h3>앱을 쓰지 않는 회원</h3><p>지금과 똑같이 이용합니다. 카운터 인사도, 출입도, 현장 결제도 그대로입니다.</p></li>
+        </ul>
+      </article>
+
+      <!-- Pricing: one card holds the whole price -->
+      <article class="ch ch--pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="price-card">
+          <div class="plan plan--one">
+            <h2 class="title" id="pricing-title">지점 수에 맞게 시작합니다.</h2>
+            <p class="plan-k">1개 지점 <span>트레이너 수 제한 없음</span></p>
+            <p class="price"><span class="per">월</span><strong>159,000</strong><span class="won">원</span></p>
+            <p class="plan-note">부가세 별도, 신용·체크카드 월 정기결제</p>
+            <a class="btn btn-primary" href="#contact">도입 상담하기</a>
+            <p class="price-foot">7일 안에 이용 이력이 없으면 전액 환불해 드립니다. <a href="refund/index.html">환불정책</a></p>
+          </div>
+          <div class="pc-show">
+            <div class="pc-dev" aria-hidden="true">
+              <img class="dv dv-desk" src="images/screen-admin-dashboard.png" alt="" width="1440" height="960" loading="lazy">
+              <img class="dv dv-ph dv-mb" src="images/screen-member-home.png" alt="" width="416" height="900" loading="lazy">
+              <img class="dv dv-ph dv-tr" src="images/screen-trainer-home.png" alt="" width="720" height="1558" loading="lazy">
+            </div>
+            <p class="pc-cap">회원 앱, 트레이너 앱, 관리자 웹이 모두 포함됩니다.<br>거래 수수료 없음 · 비콘 무료 대여.</p>
+          </div>
+          <div class="plan--multi">
+            <p><b>2개 지점 이상</b><span>도입 문의</span></p>
+            <a class="btn btn-line" href="#contact">다지점 도입 문의하기</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Process: one phone, five steps; the screen turns with each step and its detail lifts out in front -->
+  <section class="section start" id="start" aria-labelledby="start-title">
+    <div class="container st-grid">
+      <div class="sec-head st-head">
+        <h2 class="title" id="start-title">신청에서 사용 시작까지, 다섯 단계입니다.</h2>
+        <p class="lead">결제가 확인되면 1영업일 이내에 센터 계정을 열어 드립니다.</p>
+      </div>
+      <ol class="st-row">
+        <li class="on"><span class="n">01</span><div><h3><button type="button" class="st-b" data-i="0">이용 신청</button></h3><p>메일이나 전화로 이용을 신청합니다.</p></div></li>
+        <li><span class="n">02</span><div><h3><button type="button" class="st-b" data-i="1">결제 및 계정 개설</button></h3><p>결제 확인 후 1영업일 이내에 관리자 웹 계정을 열고 헬스장 가입 코드를 안내해 드립니다.</p></div></li>
+        <li><span class="n">03</span><div><h3><button type="button" class="st-b" data-i="2">센터 등록과 비콘 설치</button></h3><p>센터 정보와 회원권 상품을 등록하고, 출석용 비콘을 설치합니다.</p></div></li>
+        <li><span class="n">04</span><div><h3><button type="button" class="st-b" data-i="3">결제 업체 등록</button></h3><p>회원 결제를 받을 수 있도록 프로티가 결제대행사(토스페이먼츠)에 센터 등록을 요청합니다.</p></div></li>
+        <li><span class="n">05</span><div><h3><button type="button" class="st-b" data-i="4">직원·회원 안내</button></h3><p>가입 코드로 트레이너를 초대하고 사용법을 안내해 드립니다. 회원은 휴대폰 번호나 SNS 계정으로 가입하고 우리 센터를 고르면 됩니다.</p></div></li>
+      </ol>
+      <p class="st-foot">기존 출입 시스템과 회원관리 프로그램은 그대로입니다.</p>
+      <div class="st-stage" aria-hidden="true">
+        <div class="st-ph" id="st-ph"></div>
+        <div class="st-card" data-i="0"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>메일을 보냈습니다</b><small>받는 사람 contact@prot.co.kr</small></div>
+        <div class="st-card" data-i="1"><p class="sk-k">다음 안내</p><b>헬스장 가입 코드</b><small>계정이 열리면 가입 코드를 안내해 드립니다</small></div>
+        <div class="st-card" data-i="2"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>출석용 비콘을 설치했습니다</b><small>체크인하면 출석 달력에 남습니다</small></div>
+        <div class="st-card" data-i="3"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>센터 등록을 요청했습니다</b><small>프로티가 토스페이먼츠에 요청합니다</small></div>
+        <div class="st-card" data-i="4"><p class="sk-k">헬스장 가입 코드</p><div class="sk-code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i></div><small>트레이너는 이 코드로 센터에 들어옵니다</small></div>
+        <p class="caption st-cap">예시 화면입니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="sec-head">
+        <h2 class="title" id="faq-title">자주 묻는 질문</h2>
+        <p class="lead">더 궁금한 점은 전화나 메일로 편하게 문의하시면 됩니다.</p>
+        <p class="faq-ways"><a href="tel:07052364827">070-5236-4827</a><a href="mailto:contact@prot.co.kr">contact@prot.co.kr</a></p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>도입하면 기존 관리 프로그램을 바꿔야 하나요?</summary>
+          <p>아니요. 지금 쓰시는 회원관리 프로그램과 함께 쓸 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>출입 시스템을 바꿔야 하나요?</summary>
+          <p>아니요. 기존 출입 시스템은 그대로 씁니다. 앱 출석만 비콘으로 확인하고, 비콘은 무료로 빌려드립니다.</p>
+        </details>
+        <details>
+          <summary>출석은 어떻게 확인되나요?</summary>
+          <p>센터 입구에 둔 비콘의 신호를 회원 휴대폰이 감지하고, 회원이 앱에서 체크인을 누르면 출석 달력에 남습니다. 비콘은 가까운 휴대폰에 블루투스 신호를 보내는 작은 장치입니다.</p>
+        </details>
+        <details>
+          <summary>거래 수수료가 있나요?</summary>
+          <p>프로티는 받지 않습니다. 결제대행(PG) 수수료만 발생하고, 수수료율은 센터의 매출 구간과 결제 수단에 따라 다릅니다.</p>
+        </details>
+        <details>
+          <summary>사용을 중단하면 데이터는 어떻게 되나요?</summary>
+          <p>사용을 중단하시면 앱에 있는 센터와 회원 데이터는 삭제되고, 회원분들은 앱을 쓸 수 없게 됩니다.</p>
+        </details>
+        <details>
+          <summary>회원은 어떻게 서비스를 이용하나요?</summary>
+          <p>휴대폰 번호나 SNS 계정으로 가입하고 다니는 센터를 선택하면, 회원권과 담당 트레이너가 앱에 함께 보입니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact: the phone comes back, with a call screen -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="ct-in">
+      <h2 class="title" id="contact-title">우리 센터에 맞는지,<br>먼저 물어보시면 됩니다.</h2>
+      <p class="lead">센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
+      <div class="ct-ways">
+        <a class="ct-way ct-tel" href="tel:07052364827"><span>전화 걸기</span><b>070-5236-4827</b></a>
+        <a class="ct-way ct-mail" href="mailto:contact@prot.co.kr?subject=PROT%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4"><span>메일 보내기</span><b>contact@prot.co.kr</b></a>
+      </div>
+      <div class="ct-meta">
+        <p class="ct-hours"><span class="ct-live" id="open-status" hidden><i aria-hidden="true"></i><b></b></span><span>연중무휴 07:00~24:00</span></p>
+        <p><button type="button" class="copy" data-copy="contact@prot.co.kr">메일 주소 복사</button><span class="sr-only" role="status" aria-live="polite"></span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Phones only: the two things a visitor asks for, always within thumb reach -->
+<div class="dock">
+  <a class="btn btn-line" href="tel:07052364827">전화 상담</a>
+  <a class="btn btn-primary" href="#pricing">월 159,000원 요금 보기</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="sf-links" aria-label="약관과 고객지원">
+      <a href="terms/index.html">이용약관</a>
+      <a href="privacy/index.html"><strong>개인정보처리방침</strong></a>
+      <a href="refund/index.html">환불정책</a>
+      <a href="#contact">고객지원</a>
+    </nav>
+    <p class="sf-biz"><span>프로티 (PROT)</span><span>대표 김주한</span><span>사업자등록번호 772-04-03487 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7720403487" target="_blank" rel="noopener">사업자정보 확인</a></span><span>호스팅 GitHub, Inc.</span></p>
+    <p class="sf-biz"><span><a href="tel:07052364827">070-5236-4827</a></span><span><a href="mailto:contact@prot.co.kr">contact@prot.co.kr</a></span></p>
+    <p class="sf-copy">Copyright 2026. PROT All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="to-top" href="#hero" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/home/below.js" defer></script>
+<script src="assets/home/app.js" defer></script>
+<script src="assets/home/fx.js" defer></script>
+<script src="assets/home/extras.js" defer></script>
+</body>
+</html>

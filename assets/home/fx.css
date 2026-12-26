@@ -1,0 +1,38 @@
+/* PROT landing.
+   Everything here is layered on top of style.css. Motion states live under html.fx (set by app.js only when
+   GSAP is running), so the page reads the same without it. */
+
+/* ---------- story: lights off for the problem, a circle of light when the phone wakes up ---------- */
+.reel-dark, .reel-light { display: none; }
+html.reel-on .reel-dark, html.reel-on .reel-light { display: block; position: absolute; inset: 0; z-index: 0; visibility: hidden; opacity: 0; pointer-events: none; }
+html.reel-on .reel-dark { background: radial-gradient(120% 90% at 50% 46%, #1B202B 0%, var(--ink) 62%); }
+html.reel-on .reel-light { background: var(--bg); will-change: clip-path; }
+
+/* the problem is told on ink, on wide screens and phones alike */
+.ch--problem .title { color: #fff; }
+.ch--problem .lead { color: rgba(255, 255, 255, .78); }
+.ch--problem .note { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+html:not(.reel-on) .ch--problem { background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+html:not(.reel-on) .ch--problem, html:not(.reel-on) .ch--problem + .ch { border-top: 0; }
+
+/* while the lights are off the floating nav goes dark with the stage */
+.nav-pill { transition: transform .5s var(--ease), opacity .3s, background-color .35s, border-color .35s; }
+.menu-panel a { transition: background-color .2s, color .35s; }
+.logo img { transition: filter .35s; }
+html.reel-dark-on .nav-pill { background: rgba(16, 19, 26, .62); border-color: rgba(255, 255, 255, .14); }
+html.reel-dark-on .logo img { filter: brightness(0) invert(1); }
+@media (min-width: 900px) {
+  html.reel-dark-on .menu-panel a { color: #fff; }
+  html.reel-dark-on .menu-panel a:hover { background: rgba(255, 255, 255, .14); }
+}
+
+/* ---------- section titles: words rise out of a mask ---------- */
+.sec-head .title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.sec-head .title .w > span { display: inline-block; will-change: transform; }
+
+/* ---------- FAQ: answers unfold instead of popping ---------- */
+@keyframes faq-open { from { opacity: 0; transform: translate3d(0, -8px, 0); } to { opacity: 1; transform: none; } }
+html.fx .faq details[open] > p { animation: faq-open .45s var(--ease) both; }
+
+/* ---------- phones: the screens tip up as they arrive ---------- */
+html.fx:not(.reel-on) .ch-shot > div { will-change: transform; }

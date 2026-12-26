@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/support", "destination": "/#contact", "permanent": false },
+    { "source": "/support/", "destination": "/#contact", "permanent": false },
+    { "source": "/support/index.html", "destination": "/#contact", "permanent": false },
+    { "source": "/support/member", "destination": "/#contact", "permanent": false },
+    { "source": "/support/member/", "destination": "/#contact", "permanent": false },
+    { "source": "/support/member/index.html", "destination": "/#contact", "permanent": false },
+    { "source": "/support/trainer", "destination": "/#contact", "permanent": false },
+    { "source": "/support/trainer/", "destination": "/#contact", "permanent": false },
+    { "source": "/support/trainer/index.html", "destination": "/#contact", "permanent": false }
+  ]
+}
