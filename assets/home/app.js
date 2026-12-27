@@ -54,16 +54,16 @@
     });
   });
 
-  /* ---------- phone line: open 07:00-24:00 in Korea, whatever the visitor's time zone (without script only the hours show) ---------- */
+  /* ---------- phone line: open 09:00-24:00 in Korea, whatever the visitor's time zone (without script only the hours show) ---------- */
   (function () {
     var box = $('#open-status');
     if (!box || !window.Intl || !Intl.DateTimeFormat) return;
     var text = $('b', box), fmt;
     try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: 'numeric', hourCycle: 'h23' }); } catch (e) { return; }
     function tick() {
-      var open = parseInt(fmt.format(new Date()), 10) >= 7;
+      var open = parseInt(fmt.format(new Date()), 10) >= 9;
       box.classList.toggle('is-closed', !open);
-      text.textContent = open ? '지금 전화 받습니다' : '오전 7시부터 전화 받습니다';
+      text.textContent = open ? '지금 전화 받습니다' : '오전 9시부터 전화 받습니다';
       box.hidden = false;
     }
     tick();
@@ -158,8 +158,8 @@
   (function runLoader() {
     var loader = $('.loader');
     if (!loader || !root.classList.contains('is-loading')) { finish(); return; }
-    /* first visit only (the script in <head> leaves is-loading off after that), and all of it within a second */
-    try { localStorage.setItem('prot-seen', '1'); } catch (e) {}
+    /* once per tab: not on a reload or on the way back from the policy pages (the script in <head> leaves is-loading off then) */
+    try { sessionStorage.setItem('prot-seen', '1'); } catch (e) {}
     var D = 0.34;
     var strips = $$('.odo-strip', loader);
     var st = { v: 0 };
