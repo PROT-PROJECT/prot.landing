@@ -81,8 +81,10 @@
     var past = dockPlan.getBoundingClientRect().top < window.innerHeight * 0.5;
     if (past === dockPast) return;
     dockPast = past;
-    dockMain.textContent = past ? '도입 상담하기' : '월 159,000원 요금 보기';
+    dockMain.textContent = past ? '도입 문의하기' : '월 159,000원 요금 보기';
     dockMain.setAttribute('href', past ? '#contact' : '#pricing');
+    dockMain.toggleAttribute('data-inquiry', past); /* opens the form, see inquiry.js */
+    if (past) dockMain.setAttribute('aria-haspopup', 'dialog'); else dockMain.removeAttribute('aria-haspopup');
   }
   window.addEventListener('scroll', function () { if (!dockTick) { dockTick = true; requestAnimationFrame(dockNow); } }, { passive: true });
   if ('IntersectionObserver' in window) {
@@ -286,7 +288,7 @@
     tl.to(cap, { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0.42);
     tl.set(C.hero, { opacity: 0, pointerEvents: 'none' }, 0.68);
 
-    /* 1 — problem: the phone goes dark and steps back; three worries sit beside it */
+    /* 1 — problem: the phone opens a chat and steps back; three worries sit beside it */
     tl.to(dev, { xPercent: 0, duration: 0.65 }, 0.35);
     tl.to(rig, { rotationY: 16, rotationX: 12, rotationZ: -4, scale: 0.8, duration: 0.65 }, 0.35);
     tl.to(scr.off, { autoAlpha: 1, duration: 0.3 }, 0.55);
@@ -299,6 +301,8 @@
         { opacity: 0, x: scatter[i].x, y: scatter[i].y, rotation: scatter[i].r, scale: 0.9 },
         { opacity: 1, x: 0, y: 0, rotation: rest[i], scale: 1, duration: 0.45, ease: 'power3.out' }, 0.74 + i * 0.08);
     });
+    /* the member keeps asking, the center keeps answering */
+    tl.fromTo($$('.kt-m, .kt-d2', scr.off), { autoAlpha: 0, y: 18, scale: 0.86 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.14, stagger: 0.07, ease: 'back.out(1.4)' }, 0.86);
     tl.to(rig, { rotationY: 22, duration: 0.5, ease: 'none' }, 1.0);
 
     /* the worries fly into the phone and the before/after panels take the stage: see compare() below, which fills a gap cut in at 1.46 */
@@ -383,6 +387,7 @@
       tl.set(C.compare, { opacity: 1, pointerEvents: 'auto' }, t + 0.64);
       tl.fromTo(lines('compare'), { yPercent: 115 }, { yPercent: 0, duration: 0.35, ease: 'power3.out' }, t + 0.64);
       tl.fromTo(a, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' }, t + 0.68);
+      tl.fromTo($$('.cv-b', a), { opacity: 0, x: -70, scale: 0.3 }, { opacity: 1, x: 0, scale: 1, duration: 0.2, stagger: 0.07, ease: 'back.out(1.5)' }, t + 0.86); /* out of the phone */
       tl.fromTo(b, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' }, t + 0.84);
       tl.to(C.compare, { opacity: 0, y: -40, duration: 0.2, ease: 'power2.in' }, t + 1.72);
       tl.set(C.compare, { pointerEvents: 'none' }, t + 1.92);
