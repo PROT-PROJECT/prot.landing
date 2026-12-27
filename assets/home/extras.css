@@ -1,7 +1,6 @@
-/* PROT landing: page indicator, to-top button, dark theme.
-   Loaded last. The app screens (mock-ups, screenshots, lifted cards) stay light in the dark theme, like the app itself. */
+/* PROT landing: page indicator, to-top button. Loaded last. */
 
-/* ---------- colors the scroll timelines blend (they move --hl / --nc / --nk, so a theme change needs no rebuild) ---------- */
+/* ---------- colors the scroll timelines blend (they move --hl / --nc / --nk) ---------- */
 :root { --dim: #5A5F69; --dim-n: #8A8F99; }
 html.reel-on .pop-steps li { color: color-mix(in srgb, var(--ink) calc(var(--hl, 0) * 100%), var(--dim)); }
 html.js.reel-on .st-row li:nth-child(n) { color: color-mix(in srgb, var(--ink) calc(var(--hl, 0) * 100%), var(--dim)); }
@@ -38,52 +37,3 @@ html:not(.js) .to-top { --top: 1; }
 .to-top:hover { border-color: var(--ink); }
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
 .to-top:hover svg { transform: translateY(-3px); }
-
-/* ---------- theme button ---------- */
-.theme-btn { display: none; }
-html.js .theme-btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: background-color .2s, color .35s; }
-.theme-btn:hover { background: var(--tint); }
-.theme-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.theme-btn .sun, html[data-theme="dark"] .theme-btn .moon { display: none; }
-html[data-theme="dark"] .theme-btn .sun { display: block; }
-html.reel-dark-on .theme-btn { color: #fff; }
-html.reel-dark-on .theme-btn:hover { background: rgba(255, 255, 255, .14); }
-@media (max-width: 899px) {
-  html.js .theme-btn { order: 2; margin: 0 -10px 0 auto; }
-  html.js .nav-pill .menu { margin-left: 0; }
-}
-
-/* ---------- dark theme ---------- */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #F3F4F6; --ink-2: #B7BDC9; --muted: #9098A7;
-  --bg: #12151B; --surface: #1B1F27; --line: #2D333F; --tint: #3B2422;
-  --dim: #8D95A4; --dim-n: #7C8493; --rail: #3B4250;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 36px -18px rgba(0, 0, 0, .7);
-}
-/* app screens and paper notes keep the light tokens (:where = no weight, so their own colors still win) */
-:where(html[data-theme="dark"]) :where(.scr:not(.scr-owner), .scr-owner > *, .lc, .crop, .mini-phone, .mini-desk, .ad-m, .pt-mini, .note, .st-card, .st-ui, .d-chip-in) {
-  color-scheme: light;
-  --ink: #10131A; --ink-2: #4A5160; --muted: #6B7280;
-  --bg: #FAFAFA; --surface: #FFFFFF; --line: #ECECEF; --tint: #FFF1EF;
-  --card-shadow: 0 1px 2px rgba(16, 19, 26, .04), 0 14px 36px -18px rgba(16, 19, 26, .16);
-  color: var(--ink-2);
-}
-html[data-theme="dark"] .logo img { content: url("../../images/wordmark-white.png"); filter: none; }
-html[data-theme="dark"] .nav-pill { background: rgba(27, 31, 39, .94); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8); }
-html[data-theme="dark"] .dock { background: rgba(27, 31, 39, .96); box-shadow: 0 16px 40px -18px #000; }
-html[data-theme="dark"] .menu-panel a.is-on, html[data-theme="dark"] .turn-tabs button[aria-pressed="true"], html[data-theme="dark"] .skip-link { color: #12151B; }
-html[data-theme="dark"] .loader-half { background: var(--bg); }
-html[data-theme="dark"].reel-on .reel-dark { background: radial-gradient(120% 90% at 50% 46%, #11141A 0%, #050608 62%); }
-html[data-theme="dark"]:not(.reel-on) .ch--problem, html[data-theme="dark"]:not(.reel-on) .ch--compare { background: #050608; box-shadow: 0 0 0 100vmax #050608; }
-html[data-theme="dark"].reel-on .reel-glow { background: radial-gradient(closest-side, rgba(255, 66, 56, .22) 0%, rgba(255, 90, 66, .1) 46%, rgba(255, 90, 66, 0) 100%); }
-html[data-theme="dark"] .reel-nav button span { background: #3B4250; }
-html[data-theme="dark"] .device-shadow, html[data-theme="dark"] .st-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0)); }
-html[data-theme="dark"] .d-front, html[data-theme="dark"] .mini-phone { outline: 1px solid #454C5A; }
-html[data-theme="dark"] .d-chip--toast .d-chip-in { border-color: #3B4250; }
-html[data-theme="dark"] .price-incl img { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
-html[data-theme="dark"] .faq details[open] { border-color: #454C5A; }
-html[data-theme="dark"]:not(.reel-on) .st-row li { color: var(--dim); }
-html[data-theme="dark"]:not(.reel-on) .st-row li.on { color: var(--ink); }
-@media (max-width: 899px) { html[data-theme="dark"].js:not(.reel-on) .st-row li.on { background: var(--surface); } }
-html[data-theme="dark"] .site-footer { background: #050608; }

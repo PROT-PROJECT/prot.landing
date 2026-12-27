@@ -1,25 +1,8 @@
-/* PROT landing: theme button, page indicator, to-top button.
+/* PROT landing: page indicator, to-top button.
    Works without GSAP. Links go through app.js' anchor handler, which knows the pinned chapters. */
 (function () {
   'use strict';
   var root = document.documentElement;
-
-  /* ---------- theme: the saved choice, else the system's (first set in <head>) ---------- */
-  var btn = document.querySelector('.theme-btn'), meta = document.querySelector('meta[name="theme-color"]');
-  function theme(t) {
-    root.setAttribute('data-theme', t);
-    if (meta) meta.content = t === 'dark' ? '#12151B' : '#FAFAFA';
-    if (btn) btn.setAttribute('aria-label', t === 'dark' ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
-  }
-  function saved() { try { return localStorage.getItem('prot-theme'); } catch (e) { return null; } }
-  theme(root.getAttribute('data-theme') || 'light');
-  if (btn) btn.addEventListener('click', function () {
-    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('prot-theme', t); } catch (e) {}
-    theme(t);
-  });
-  var sys = matchMedia('(prefers-color-scheme: dark)');
-  if (sys.addEventListener) sys.addEventListener('change', function (e) { if (!saved()) theme(e.matches ? 'dark' : 'light'); });
 
   /* ---------- page indicator ---------- */
   var rail = document.querySelector('.rail'), up = document.querySelector('.to-top'), fab = document.querySelector('.fab');
