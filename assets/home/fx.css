@@ -12,8 +12,8 @@ html.reel-on .reel-light { background: var(--bg); will-change: clip-path; }
 .ch--problem .title { color: #fff; }
 .ch--problem .lead { color: rgba(255, 255, 255, .78); }
 .ch--problem .note { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
-html:not(.reel-on) .ch--problem { background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-html:not(.reel-on) .ch--problem, html:not(.reel-on) .ch--problem + .ch { border-top: 0; }
+html:not(.reel-on) .ch--problem, html:not(.reel-on) .ch--compare { background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+html:not(.reel-on) .ch--problem, html:not(.reel-on) .ch--compare, html:not(.reel-on) .ch--compare + .ch { border-top: 0; }
 
 /* while the lights are off the floating nav goes dark with the stage */
 .nav-pill { transition: transform .5s var(--ease), opacity .3s, background-color .35s, border-color .35s; }

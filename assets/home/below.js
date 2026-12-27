@@ -1,5 +1,5 @@
 /* PROT landing: everything under 1회 PT.
-   reel(): continues the pinned timeline (trainer, admin, turntable, optional app, price card) with two more phones on the same stage.
+   reel(): continues the pinned timeline (trainer, admin, turntable, price card) with two more phones on the same stage.
    init(): the small phone of the process steps, the swipe version of the turntable (stack mode).
    motion(): scroll motion for stack mode (only when app.js has turned effects on).
    Nothing here is needed to read the page: the content lives in the HTML. */
@@ -82,17 +82,17 @@
     A.el.style.setProperty('--lz', (1 / S1).toFixed(3)); B.el.style.setProperty('--lz', (1 / S1).toFixed(3));
     A.el.style.setProperty('--lf', '1.1'); B.el.style.setProperty('--lf', '1.1'); Cd.el.style.setProperty('--lf', '1.2'); Cd.el.style.setProperty('--lz', '1');
     function chIn2(k, t) {                       /* quick: the old chapter is fully out before this one starts */
-      tl.set(C[k], { autoAlpha: 1 }, t);
-      tl.fromTo($$('.ln > span', C[k]), { yPercent: 115, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, stagger: 0.04, ease: 'power3.out' }, t);
+      tl.set(C[k], { opacity: 1, pointerEvents: 'auto' }, t);
+      tl.fromTo($$('.ln > span', C[k]), { yPercent: 115, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.28, stagger: 0.04, ease: 'power3.out' }, t);
       var f = $$('[data-f]', C[k]);
-      if (f.length) tl.fromTo(f, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.05, ease: 'power2.out' }, t + 0.08);
+      if (f.length) tl.fromTo(f, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.26, stagger: 0.05, ease: 'power2.out' }, t + 0.08);
     }
     function chOut2(k, t, ease, fdur) {
       ease = ease || 'power2.in';
-      tl.to($$('.ln > span', C[k]), { yPercent: -115, autoAlpha: 0, duration: 0.12, stagger: 0.02, ease: ease }, t);
+      tl.to($$('.ln > span', C[k]), { yPercent: -115, opacity: 0, duration: 0.12, stagger: 0.02, ease: ease }, t);
       var f = $$('[data-f]', C[k]);
-      if (f.length) tl.to(f, { autoAlpha: 0, y: -14, duration: fdur || 0.2, ease: ease }, t);
-      tl.set(C[k], { autoAlpha: 0 }, t + 0.18);
+      if (f.length) tl.to(f, { opacity: 0, y: -14, duration: fdur || 0.2, ease: ease }, t);
+      tl.set(C[k], { opacity: 0, pointerEvents: 'none' }, t + 0.18);
     }
 
     /* sizes: the owner's screen is as wide as the stage allows, the phones follow the hero phone */
@@ -312,28 +312,21 @@
     tl.to(S, { a: 240, duration: D(0.1), ease: 'power2.out', onUpdate: render }, T(13.7) + D(0.34));
     hold(14.15);
 
-    /* --- optional app: the devices sink off the stage for good, two equal cards say the app is a choice --- */
-    var optAt = 14.3, outAt = 15.3;
-    chOut2('turn', T(optAt));
-    tl.fromTo(S, { d: 0 }, { d: 1, duration: D(0.5), ease: 'power2.in', immediateRender: false, onUpdate: render }, T(optAt)); /* safe to scrub and to jump over */
-    tl.to(x.glow, { x: 0, scaleX: 1, duration: D(0.6) }, T(optAt));
+    /* --- pricing: the devices sink off the stage for good, the whole price card rises in their place --- */
+    var outAt = 14.3, priceAt = 14.65; /* just as the old text is gone, while the devices are still leaving: no overlap, no bare stage */
+    chOut2('turn', T(outAt));
+    tl.fromTo(S, { d: 0 }, { d: 1, duration: D(0.5), ease: 'power2.in', immediateRender: false, onUpdate: render }, T(outAt)); /* safe to scrub and to jump over */
     /* out of sight, so out of the picture: scrubbing back up undoes this (two of the rigs have a visibility of their own) */
-    tl.set([A.el, B.el, Cd.el, B.rig, Cd.rig], { visibility: 'hidden' }, T(optAt) + D(0.5));
-    chIn2('optional', T(optAt) + 0.2);
-    hold(15.15);
-
-    /* --- pricing: the whole price card rises as the optional chapter leaves --- */
-    var priceAt = 15.45;           /* just behind outAt: the old text is nearly gone, the stage is never bare */
-    chOut2('optional', T(outAt), 'power2.out', 0.14); /* quick at the start, so the two texts do not read over each other */
-    tl.set(C.pricing, { autoAlpha: 1 }, T(priceAt));
-    tl.fromTo($('.price-card', C.pricing), { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: D(0.45), ease: 'power3.out' }, T(priceAt));
-    tl.to(x.glow, { x: 0, scaleX: 1, scaleY: 0.95, duration: D(0.6) }, T(priceAt));
+    tl.set([A.el, B.el, Cd.el, B.rig, Cd.rig], { visibility: 'hidden' }, T(outAt) + D(0.5));
+    tl.set(C.pricing, { opacity: 1, pointerEvents: 'auto' }, T(priceAt));
+    tl.fromTo($('.price-card', C.pricing), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: D(0.45), ease: 'power3.out' }, T(priceAt));
+    tl.to(x.glow, { x: 0, scaleX: 1, scaleY: 0.95, duration: D(0.6) }, T(outAt));
     hold(priceAt + 0.55);
 
     return {
       holds: holds, stops: stops, T: T(priceAt + 0.8),
       adminAt: T(adminAt), turnAt: T(turnAt), priceAt: T(priceAt),
-      named: { trainer: 0, admin: 2, turn: 4, optional: 7, pricing: 8 },
+      named: { trainer: 0, admin: 2, turn: 4, pricing: 7 },
       dist: function () { return S.dist; },
       tilts: [B.tilt, Cd.tilt],
       dispose: function () {
@@ -357,10 +350,7 @@
     bound = true;
     var drag = $('.turn-drag'), tabs = $$('.turn-tabs button');
     var ease = function (t) { var c1 = 1.1, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-    function to(y, dur, e) {
-      if (curLenis) curLenis.scrollTo(y, { duration: dur, easing: e || ease, force: true });
-      else window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    function to(y, dur, e) { curApi.travel(y, dur, e || ease); }
     var ys = function () { return [0, 1, 2].map(function (i) { return curApi.yOf('turn', i); }); };
     tabs.forEach(function (b) {
       b.addEventListener('click', function () { if (root.classList.contains('reel-on') && curApi) to(curApi.yOf('turn', +b.getAttribute('data-i')), 1.1); });
@@ -432,8 +422,7 @@
       b.addEventListener('click', function () {
         var i = +b.getAttribute('data-i');
         if (root.classList.contains('reel-on') && startST) {
-          var y = startStops()[i];
-          if (curLenis) curLenis.scrollTo(y, { duration: 1.2, force: true }); else window.scrollTo({ top: y, behavior: 'smooth' });
+          curApi.travel(startStops()[i], 1.2);
         } else go(i, true);
       });
     });
@@ -539,7 +528,7 @@
         gsap.fromTo(el, { autoAlpha: 0, y: 34, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
       });
       var pc = $('.price-card');
-      if (pc) gsap.from(pc, { y: 40, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: pc, start: 'top 90%', once: true } });
+      if (pc) gsap.from(pc, { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: pc, start: 'top 90%', once: true } });
     });
   }
 

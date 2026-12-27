@@ -21,12 +21,12 @@
     var lead = h.parentNode.querySelector('.lead');
     var tl = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 84%', once: true } });
     tl.from($$('.w > span', h), { yPercent: 115, rotation: 7, transformOrigin: '0% 100%', duration: 0.95, ease: 'power4.out', stagger: 0.06 });
-    if (lead) tl.from(lead, { autoAlpha: 0, y: 18, duration: 0.6, ease: 'power2.out' }, 0.35);
+    if (lead) tl.from(lead, { opacity: 0, y: 18, duration: 0.6, ease: 'power2.out' }, 0.35);
   });
 
   /* ---------- FAQ: the cards come in with the title, not before it ---------- */
   var faqCards = $$('.faq details');
-  if (faqCards.length) gsap.from(faqCards, { autoAlpha: 0, y: 26, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.faq-grid', start: 'top 84%', once: true } });
+  if (faqCards.length) gsap.from(faqCards, { opacity: 0, y: 26, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.faq-grid', start: 'top 84%', once: true } });
 
   /* ---------- phones and other stacked layouts: light motion in place of the pinned story ---------- */
   var mm = gsap.matchMedia();
@@ -49,7 +49,7 @@
     var notes = $$('.ch--problem .note');
     if (notes.length) {
       gsap.from(notes, {
-        autoAlpha: 0, x: function (i) { return i % 2 ? 46 : -46; }, rotation: function (i) { return [-5, 4, -3][i] || 0; },
+        opacity: 0, x: function (i) { return i % 2 ? 46 : -46; }, rotation: function (i) { return [-5, 4, -3][i] || 0; },
         duration: 0.8, ease: 'power3.out', stagger: 0.12,
         scrollTrigger: { trigger: notes[0], start: 'top 86%', once: true }
       });
@@ -57,7 +57,7 @@
     var cards = $$('.ch--pt .pt-steps li');
     if (cards.length && window.matchMedia('(max-width: 759px)').matches) {
       gsap.from(cards, {
-        autoAlpha: 0, x: 60, duration: 0.7, ease: 'power3.out', stagger: 0.08,
+        opacity: 0, x: 60, duration: 0.7, ease: 'power3.out', stagger: 0.08,
         scrollTrigger: { trigger: cards[0], start: 'top 90%', once: true }
       });
     }
