@@ -54,6 +54,13 @@
         scrollTrigger: { trigger: notes[0], start: 'top 86%', once: true }
       });
     }
+    var says = $$('.cmp-a .cv-b');
+    if (says.length) {
+      gsap.from(says, {
+        opacity: 0, x: -60, scale: 0.3, duration: 0.6, ease: 'back.out(1.5)', stagger: 0.18,
+        scrollTrigger: { trigger: '.cmp-a .cmp-v', start: 'top 78%', once: true }
+      });
+    }
     var cards = $$('.ch--pt .pt-steps li');
     if (cards.length && window.matchMedia('(max-width: 759px)').matches) {
       gsap.from(cards, {
