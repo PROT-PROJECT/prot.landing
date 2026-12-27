@@ -22,7 +22,7 @@
   if (sys.addEventListener) sys.addEventListener('change', function (e) { if (!saved()) theme(e.matches ? 'dark' : 'light'); });
 
   /* ---------- page indicator ---------- */
-  var rail = document.querySelector('.rail'), up = document.querySelector('.to-top');
+  var rail = document.querySelector('.rail'), up = document.querySelector('.to-top'), fab = document.querySelector('.fab');
   var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
   var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
   var tick = false, last = -1;
@@ -30,9 +30,10 @@
     tick = false;
     var y = window.pageYOffset, vh = window.innerHeight, max = root.scrollHeight - vh;
     root.style.setProperty('--page', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-    /* to top: fades in over the last 60% of a screen, fully there just before the end */
-    var k = max > 0 ? Math.max(0, Math.min(1, (y - (max - vh * 0.6)) / (vh * 0.5))) : 0;
-    if (up) { up.style.setProperty('--top', k.toFixed(3)); up.classList.toggle('on', k > 0.05); }
+    /* to top: there once half of the page is behind you; the fade itself is a CSS transition */
+    var k = max > 0 && y >= max * 0.5 ? 1 : 0;
+    if (up) { up.style.setProperty('--top', k); up.classList.toggle('on', !!k); }
+    if (fab) fab.style.setProperty('--top', k); /* makes room for it */
     var api = root.classList.contains('reel-on') && window.IBelow && window.IBelow.api && window.IBelow.api(), at = 0, prev = 0; /* in the plain column the reel's positions no longer exist */
     ids.forEach(function (id, i) {
       var el = document.getElementById(id), top, from;
