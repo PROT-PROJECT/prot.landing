@@ -54,22 +54,6 @@
     });
   });
 
-  /* ---------- phone line: open 09:00-24:00 in Korea, whatever the visitor's time zone (without script only the hours show) ---------- */
-  (function () {
-    var box = $('#open-status');
-    if (!box || !window.Intl || !Intl.DateTimeFormat) return;
-    var text = $('b', box), fmt;
-    try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: 'numeric', hourCycle: 'h23' }); } catch (e) { return; }
-    function tick() {
-      var open = parseInt(fmt.format(new Date()), 10) >= 9;
-      box.classList.toggle('is-closed', !open);
-      text.textContent = open ? '지금 전화 받습니다' : '오전 9시부터 전화 받습니다';
-      box.hidden = false;
-    }
-    tick();
-    setInterval(tick, 60000);
-  })();
-
   /* ---------- phone dock: shows after the first screen, steps aside at the contact panel and footer ---------- */
   var dockTick = false;
   var dockMain = $('.dock .btn-primary'), dockPlan = $('#pricing'), dockPast = false;
