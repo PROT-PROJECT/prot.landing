@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/home/below.css">
 <link rel="stylesheet" href="assets/home/extras.css">
 <link rel="stylesheet" href="assets/home/inquiry.css">
-<script>(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');r.classList.add('js-anim');var seen=false;try{seen=localStorage.getItem('prot-seen')==='1'}catch(e){}if(!seen)r.classList.add('is-loading');window.__reelFail=setTimeout(function(){r.classList.remove('is-loading');r.classList.add('is-ready')},3000)})()</script>
+<script>(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');r.classList.add('js-anim');var seen=false;try{seen=sessionStorage.getItem('prot-seen')==='1'}catch(e){}if(!seen)r.classList.add('is-loading');window.__reelFail=setTimeout(function(){r.classList.remove('is-loading');r.classList.add('is-ready')},3000)})()</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -474,10 +474,10 @@
       <p class="lead">센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
       <div class="ct-ways">
         <a class="ct-way ct-tel" href="tel:07052364827"><span>전화 걸기</span><b>070-5236-4827</b></a>
-        <a class="ct-way ct-mail" href="mailto:contact@prot.co.kr?subject=PROT%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4"><span>메일 보내기</span><b>contact@prot.co.kr</b></a>
+        <a class="ct-way ct-mail" data-inquiry aria-haspopup="dialog" href="mailto:contact@prot.co.kr?subject=PROT%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4"><span>메일 보내기</span><b>contact@prot.co.kr</b></a>
       </div>
       <div class="ct-meta">
-        <p class="ct-hours"><span class="ct-live" id="open-status" hidden><i aria-hidden="true"></i><b></b></span><span>연중무휴 07:00~24:00</span></p>
+        <p class="ct-hours"><span>연중무휴 09:00~24:00</span></p>
         <p><button type="button" class="copy" data-copy="contact@prot.co.kr">메일 주소 복사</button><span class="sr-only" role="status" aria-live="polite"></span></p>
       </div>
     </div>
@@ -495,42 +495,40 @@
 
 <!-- Inquiry form: mailed to the company inbox by api/inquiry.mjs -->
 <dialog class="iq" id="inquiry" aria-labelledby="iq-title">
-  <div class="iq-head">
+  <button type="button" class="iq-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="iq-side">
     <h2 id="iq-title">도입 문의</h2>
-    <button type="button" class="iq-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <p>센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
+    <p class="iq-call">전화로 문의하셔도 됩니다.<a href="tel:07052364827">070-5236-4827</a><span>연중무휴 09:00~24:00</span></p>
   </div>
   <div class="iq-body">
     <form novalidate>
       <div class="iq-f">
-        <label for="iq-name">성명 <i aria-hidden="true">*</i></label>
-        <input id="iq-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="성함을 입력해 주세요" required aria-describedby="iq-name-err">
-        <p class="iq-err" id="iq-name-err" hidden></p>
+        <div class="iq-l"><label for="iq-name">성명 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-name-err" hidden></p></div>
+        <input id="iq-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="성함" required aria-describedby="iq-name-err">
       </div>
       <div class="iq-f">
-        <label for="iq-org">소속 <i aria-hidden="true">*</i></label>
-        <input id="iq-org" name="org" type="text" autocomplete="organization" maxlength="100" placeholder="센터 이름을 입력해 주세요" required aria-describedby="iq-org-err">
-        <p class="iq-err" id="iq-org-err" hidden></p>
+        <div class="iq-l"><label for="iq-org">소속 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-org-err" hidden></p></div>
+        <input id="iq-org" name="org" type="text" autocomplete="organization" maxlength="100" placeholder="센터 이름" required aria-describedby="iq-org-err">
       </div>
       <div class="iq-f">
-        <label for="iq-phone">연락처 <i aria-hidden="true">*</i></label>
+        <div class="iq-l"><label for="iq-phone">연락처 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-phone-err" hidden></p></div>
         <input id="iq-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="01012345678" required aria-describedby="iq-phone-err">
-        <p class="iq-err" id="iq-phone-err" hidden></p>
       </div>
       <div class="iq-f">
-        <label for="iq-email">이메일 <i aria-hidden="true">*</i></label>
+        <div class="iq-l"><label for="iq-email">이메일 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-email-err" hidden></p></div>
         <input id="iq-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required aria-describedby="iq-email-err">
-        <p class="iq-err" id="iq-email-err" hidden></p>
       </div>
-      <div class="iq-f">
-        <label for="iq-message">문의내용</label>
+      <div class="iq-f iq-wide">
+        <div class="iq-l"><label for="iq-message">문의내용</label><p class="iq-n"><b>0</b>/500</p></div>
         <textarea id="iq-message" name="message" maxlength="500" rows="4" placeholder="센터 규모나 궁금한 점을 적어 주세요"></textarea>
-        <p class="iq-n"><b>0</b>/500</p>
       </div>
       <div class="iq-hp" aria-hidden="true"><label>비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="iq-agree"><input type="checkbox" name="agree" required aria-describedby="iq-agree-err">개인정보 수집·이용에 동의합니다</label>
+      <div class="iq-ok">
+      <label class="iq-agree"><input type="checkbox" name="agree" required aria-describedby="iq-agree-err">개인정보 수집·이용 동의</label>
       <p class="iq-err" id="iq-agree-err" hidden></p>
       <details class="iq-terms">
-        <summary>수집·이용 내용 보기</summary>
+        <summary>내용 보기</summary>
         <ul>
           <li><b>목적</b> 도입 문의 확인과 답변</li>
           <li><b>항목</b> 성명, 소속, 연락처, 이메일, 문의내용</li>
@@ -539,10 +537,12 @@
           <li>동의하지 않으셔도 되며, 이 경우 전화나 메일로 문의하실 수 있습니다. <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a></li>
         </ul>
       </details>
+      <p class="iq-fail" role="alert" hidden><span>보내지 못했습니다. 다시 시도하시거나 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요.</span></p>
+      </div>
       <button type="submit" class="btn btn-primary iq-send is-wait">도입 문의하기</button>
-      <p class="iq-err iq-fail" role="alert" hidden>문의를 보내지 못했습니다. 잠시 후 다시 시도하시거나 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요.</p>
     </form>
     <div class="iq-done" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
       <h3 tabindex="-1">문의가 접수되었습니다</h3>
       <p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
       <button type="button" class="btn btn-line" data-close>닫기</button>

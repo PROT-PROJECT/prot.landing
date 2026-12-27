@@ -5,15 +5,16 @@
   if (!box || !box.showModal || !window.fetch) return;
   var root = document.documentElement, form = box.querySelector('form'), done = box.querySelector('.iq-done');
   var send = box.querySelector('.iq-send'), fail = box.querySelector('.iq-fail'), count = box.querySelector('.iq-n b');
+  var terms = box.querySelector('.iq-terms');
   var f = form.elements, names = ['name', 'org', 'phone', 'email', 'agree'], id = '', busy = false;
 
   function check(n) {
     var v = f[n].value.trim();
-    if (n === 'agree') return f.agree.checked ? '' : '개인정보 수집·이용에 동의해 주세요.';
-    if (n === 'name') return v ? '' : '성함을 입력해 주세요.';
-    if (n === 'org') return v ? '' : '소속을 입력해 주세요.';
-    if (n === 'phone') { var d = v.replace(/\D/g, '').length; return !v ? '연락처를 입력해 주세요.' : /^[\d\s()+.-]+$/.test(v) && d >= 8 && d <= 13 ? '' : '연락처를 다시 확인해 주세요.'; }
-    return !v ? '이메일을 입력해 주세요.' : /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v) ? '' : '이메일 주소를 다시 확인해 주세요.';
+    if (n === 'agree') return f.agree.checked ? '' : '동의해 주세요';
+    if (!v) return '필수입니다'; /* short: it shares a line with the label, so the dialog never grows */
+    if (n === 'phone') { var d = v.replace(/\D/g, '').length; return /^[\d\s()+.-]+$/.test(v) && d >= 8 && d <= 13 ? '' : '잘못된 번호'; }
+    if (n === 'email') return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v) ? '' : '잘못된 주소';
+    return '';
   }
   function show(n) {
     var msg = check(n), p = document.getElementById('iq-' + n + '-err');
@@ -49,8 +50,13 @@
     if ((e.target === box && downOut) || e.target.closest('[data-close]')) box.close();
   });
 
+  /* the terms float over the form: a click elsewhere or Esc closes them first */
+  box.addEventListener('click', function (e) { if (terms.open && !terms.contains(e.target)) terms.open = false; });
+  box.addEventListener('cancel', function (e) { if (terms.open) { e.preventDefault(); terms.open = false; } });
+
   form.addEventListener('input', function (e) {
     id = ''; /* changed text is a new inquiry */
+    fail.hidden = true;
     if (e.target.getAttribute('aria-invalid')) show(e.target.name);
     paint();
   });
@@ -67,11 +73,11 @@
       body: JSON.stringify({ id: id, name: f.name.value, org: f.org.value, phone: f.phone.value, email: f.email.value, message: f.message.value, agree: f.agree.checked, website: f.website.value })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); }).then(function () {
       form.reset(); id = '';
+      done.style.minHeight = form.offsetHeight + 'px'; /* same size as the form it replaces */
       form.hidden = true; done.hidden = false;
       if (box.open) done.querySelector('h3').focus(); else { done.hidden = true; form.hidden = false; }
     }, function () {
       fail.hidden = false;
-      fail.scrollIntoView({ block: 'nearest' });
     }).then(function () { busy = false; send.disabled = false; send.textContent = '도입 문의하기'; paint(); if (box.open && !fail.hidden) send.focus({ preventScroll: true }); });
   });
 })();
