@@ -6,6 +6,7 @@
 <title>PROT · 헬스장 회원 경험과 운영, 1회 PT 판매</title>
 <meta name="description" content="회원은 앱으로 PT를 예약하고 수업 기록을 다시 봅니다. 대표님은 문의와 공지를 관리자 웹에서 챙기고, 트레이너의 빈 시간은 1회 PT 판매로 이어집니다.">
 <meta name="theme-color" content="#FAFAFA">
+<meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prot.co.kr/">
@@ -467,19 +468,31 @@
     </div>
   </section>
 
-  <!-- Contact: the phone comes back, with a call screen -->
+  <!-- Contact: the form first, then each other channel with its own actions beside it -->
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="ct-in">
-      <h2 class="title" id="contact-title">우리 센터에 맞는지,<br>먼저 물어보시면 됩니다.</h2>
-      <p class="lead">센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
-      <div class="ct-ways">
-        <a class="ct-way ct-tel" href="tel:07052364827"><span>전화 걸기</span><b>070-5236-4827</b></a>
-        <a class="ct-way ct-mail" data-inquiry aria-haspopup="dialog" href="mailto:contact@prot.co.kr?subject=PROT%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4"><span>메일 보내기</span><b>contact@prot.co.kr</b></a>
+      <div class="ct-main">
+        <h2 class="title" id="contact-title">우리 센터에 맞는지,<br>먼저 물어보시면 됩니다.</h2>
+        <p class="lead">센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
+        <a class="btn btn-white ct-cta" data-inquiry aria-haspopup="dialog" href="mailto:contact@prot.co.kr?subject=PROT%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4">도입 문의하기</a>
       </div>
-      <div class="ct-meta">
-        <p class="ct-hours"><span>연중무휴 09:00~24:00</span></p>
-        <p><button type="button" class="copy" data-copy="contact@prot.co.kr">메일 주소 복사</button><span class="sr-only" role="status" aria-live="polite"></span></p>
-      </div>
+      <ul class="ct-list">
+        <li>
+          <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.2 4H5.6A1.6 1.6 0 0 0 4 5.7C4.5 13.400 10.600 19.500 18.300 20A1.600 1.600 0 0 0 20 18.400V15.800L15.800 14.200L14 16.200A12.500 12.500 0 0 1 7.800 10L9.800 8.200Z"/></svg></span>
+          <p><b>070-5236-4827</b><span>연중무휴 09:00~24:00</span></p>
+          <div class="ct-act"><a href="tel:07052364827">전화 걸기</a></div>
+        </li>
+        <li>
+          <span class="ct-ic ct-ic--talk" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4C6.900 4 3 7.200 3 11.100c0 2.500 1.600 4.700 4.100 6L6.200 20.400c-.1.4.3.6.6.4l3.900-2.600c.4 0 .9.1 1.300.1 5.100 0 9-3.200 9-7.200S17.100 4 12 4Z"/></svg></span>
+          <p><b>카카오톡</b><span>채팅 문의</span></p>
+          <div class="ct-act"><a href="https://pf.kakao.com/_xfsGkX" target="_blank" rel="noopener" aria-label="카카오톡 채널 추가 (새 창)">채널 추가</a><a href="https://pf.kakao.com/_xfsGkX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채팅하기 (새 창)">채팅하기</a></div>
+        </li>
+        <li>
+          <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.500 5.500h13A1.500 1.500 0 0 1 20 7v10a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17V7a1.500 1.500 0 0 1 1.500-1.500ZM4.500 7.500l7.500 5.500 7.500-5.500"/></svg></span>
+          <p><b>contact@prot.co.kr</b><span>메일 문의</span></p>
+          <div class="ct-act"><button type="button" data-copy="contact@prot.co.kr">주소 복사</button><span class="sr-only" role="status" aria-live="polite"></span></div>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
@@ -499,7 +512,7 @@
   <div class="iq-side">
     <h2 id="iq-title">도입 문의</h2>
     <p>센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
-    <p class="iq-call">전화로 문의하셔도 됩니다.<a href="tel:07052364827">070-5236-4827</a><span>연중무휴 09:00~24:00</span></p>
+    <p class="iq-call">전화로 문의하셔도 됩니다.<b>070-5236-4827</b><span>연중무휴 09:00~24:00</span></p>
   </div>
   <div class="iq-body">
     <form novalidate>
@@ -527,16 +540,14 @@
       <div class="iq-ok">
       <label class="iq-agree"><input type="checkbox" name="agree" required aria-describedby="iq-agree-err">개인정보 수집·이용 동의</label>
       <p class="iq-err" id="iq-agree-err" hidden></p>
-      <details class="iq-terms">
-        <summary>내용 보기</summary>
-        <ul>
+      <button type="button" class="iq-more" aria-expanded="false" aria-controls="iq-terms">내용 보기</button>
+        <ul class="iq-terms" id="iq-terms" hidden>
           <li><b>목적</b> 도입 문의 확인과 답변</li>
           <li><b>항목</b> 성명, 소속, 연락처, 이메일, 문의내용</li>
           <li><b>보유 기간</b> 상담이 끝나면 지체 없이 파기</li>
           <li><b>메일 발송</b> Resend(미국)를 통해 전송하며, 발송 기록은 30일 뒤 삭제</li>
           <li>동의하지 않으셔도 되며, 이 경우 전화나 메일로 문의하실 수 있습니다. <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a></li>
         </ul>
-      </details>
       <p class="iq-fail" role="alert" hidden><span>보내지 못했습니다. 다시 시도하시거나 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요.</span></p>
       </div>
       <button type="submit" class="btn btn-primary iq-send is-wait">도입 문의하기</button>

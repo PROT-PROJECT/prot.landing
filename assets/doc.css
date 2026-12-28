@@ -1,0 +1,86 @@
+/* PROT document pages (privacy). Loaded after home/style.css, which holds the colors, buttons, header and footer of the landing. */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+.nw { white-space: nowrap; }
+.read-progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; pointer-events: none; }
+.read-progress i { display: block; height: 100%; background: var(--coral); transform: scaleX(0); transform-origin: left; }
+
+.doc-head { padding: calc(var(--nav-h) + clamp(44px, 6vw, 88px)) 0 clamp(36px, 4.4vw, 60px); }
+.doc-head h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.12; font-weight: 900; letter-spacing: -.05em; }
+.doc-head p { margin-top: 20px; max-width: 33em; font-size: clamp(16px, 1.3vw, 18px); }
+.doc-head .doc-date { display: inline-block; margin-top: 24px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+
+.doc-layout { display: grid; gap: 20px; padding-bottom: clamp(72px, 9vw, 136px); }
+.doc-side, .doc-wrap { min-width: 0; }
+
+/* contents: a card that opens on phones, a list that follows along on wide screens */
+.toc { border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+.toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 22px; font-size: 16px; font-weight: 800; color: var(--ink); cursor: pointer; list-style: none; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s var(--ease); }
+.toc[open] summary::after { margin-top: 5px; transform: rotate(-135deg); }
+.toc ol { padding: 0 10px 12px; }
+.toc a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 22px; font-size: 15px; line-height: 1.4; font-weight: 500; text-decoration: none; transition: background-color .2s, color .2s; }
+.toc a:hover { background: var(--tint); }
+.toc a[aria-current="true"] { background: rgba(16, 19, 26, .06); font-weight: 700; color: var(--ink); } /* same as the header's current item */
+
+.doc-wrap { padding: clamp(28px, 4.6vw, 64px) clamp(20px, 4.6vw, 64px); border: 1px solid var(--line); border-radius: clamp(28px, 3vw, 40px); background: var(--surface); box-shadow: var(--card-shadow); line-height: 1.8; }
+.doc-wrap section + section { margin-top: clamp(44px, 4.6vw, 64px); }
+.doc-wrap h2 { margin-bottom: 14px; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.35; font-weight: 800; letter-spacing: -.035em; }
+.doc-wrap h2 i { margin-right: .3em; font-style: normal; color: var(--coral-btn); font-variant-numeric: tabular-nums; }
+.doc-wrap p + p { margin-top: 10px; }
+.doc-wrap p + ol, .doc-wrap p + ul, .doc-wrap p + .table-wrap, .doc-wrap p + .spec { margin-top: 16px; }
+.doc-wrap .table-wrap + p { margin-top: 18px; }
+.doc-wrap li { position: relative; padding-left: 26px; }
+.doc-wrap li + li { margin-top: 8px; }
+.doc-wrap ol { counter-reset: n; }
+.doc-wrap ol > li { counter-increment: n; }
+.doc-wrap ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.doc-wrap ul > li::before { content: ""; position: absolute; left: 6px; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+.doc-wrap a { text-underline-offset: 4px; font-weight: 600; color: var(--ink); }
+.doc-wrap a:hover { color: var(--coral-btn); }
+
+/* the two app policies: the first thing to settle is whether this is the right document */
+.doc-apps { padding: clamp(22px, 2.6vw, 34px); border-radius: 28px; background: var(--tint); }
+.doc-apps h2 { font-size: clamp(19px, 1.7vw, 23px); margin-bottom: 8px; }
+.doc-apps ul { display: grid; gap: 10px; }
+.doc-apps li, .doc-apps li + li { margin: 0; padding: 0; }
+.doc-apps ul > li::before { content: none; }
+.doc-apps li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 22px; border-radius: 28px; background: var(--surface); font-size: 15.5px; line-height: 1.4; font-weight: 700; text-decoration: none; transition: background-color .2s, color .2s; }
+.doc-apps li a:hover { background: var(--ink); color: #fff; }
+.doc-apps svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.doc-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.65; }
+.doc-table caption { padding-bottom: 10px; text-align: left; font-size: 14px; font-weight: 600; color: var(--muted); }
+.doc-table th, .doc-table td { text-align: left; vertical-align: top; }
+.doc-table th { font-weight: 700; color: var(--ink); }
+@media (min-width: 700px) {
+  .doc-table th, .doc-table td { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .doc-table tbody th { width: 27%; }
+  .doc-table thead th { padding-block: 12px; border: 0; background: #F3F4F6; white-space: nowrap; }
+  .doc-table thead th:first-child { border-radius: 16px 0 0 16px; }
+  .doc-table thead th:last-child { border-radius: 0 16px 16px 0; }
+}
+@media (max-width: 699px) {
+  .doc-table, .doc-table tbody, .doc-table tr, .doc-table tbody th, .doc-table td, .doc-table caption { display: block; }
+  .doc-table thead { display: none; }
+  .doc-table tr { padding: 16px 18px; border-radius: 20px; background: #F3F4F6; }
+  .doc-table tr + tr { margin-top: 10px; }
+  .doc-table td { margin-top: 8px; }
+  .doc-table td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+}
+
+.spec { padding: 6px 24px; border-radius: 24px; background: #F3F4F6; }
+.spec > div { display: grid; gap: 0 20px; padding: 14px 0; }
+.spec > div + div { border-top: 1px solid #E2E4E9; }
+.spec dt { font-weight: 700; color: var(--ink); }
+@media (min-width: 700px) { .spec > div { grid-template-columns: 120px minmax(0, 1fr); } }
+
+@media (min-width: 1000px) {
+  .doc-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .doc-side { position: sticky; top: calc(var(--nav-h) + 12px); max-height: calc(100vh - var(--nav-h) - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .toc { border: 0; background: none; }
+  .toc summary { min-height: 40px; padding: 0 14px; pointer-events: none; }
+  .toc summary::after { content: none; }
+  .toc ol { padding: 0; }
+  .toc a { min-height: 42px; }
+}

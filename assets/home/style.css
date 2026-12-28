@@ -440,14 +440,15 @@ html.reel-on .faq-sec { justify-content: flex-start; padding-top: clamp(110px, 1
   html.dock-on:not(.dock-off) .dock { transform: none; }
   .dock .btn { min-height: 48px; padding: 0 18px; font-size: 15px; box-shadow: none; }
 }
-/* wide screens: one floating button, always there; halfway down it slides left as the to-top button fades in on its right (--top, 0 or 1, from extras.js) */
+/* wide screens: one floating button that, like the dock, steps aside at the contact panel and footer; halfway down it slides left as the to-top button fades in on its right (--top, 0 or 1, from extras.js) */
 .fab { display: none; }
 @media (min-width: 900px) {
   .fab {
     position: fixed; right: clamp(16px, 2vw, 32px); bottom: clamp(24px, 2.6vw, 40px); z-index: 45; display: inline-flex; min-height: 48px;
     margin-right: calc(var(--top, 0) * 58px); box-shadow: 0 10px 24px -10px rgba(16, 19, 26, .5); /* a neutral shadow, so it still lifts off the coral contact panel */
-    transition: margin-right .45s var(--ease), transform .25s var(--ease), background-color .2s;
+    transition: margin-right .45s var(--ease), transform .25s var(--ease), background-color .2s, opacity .3s, visibility .3s;
   }
+  html.dock-off .fab { opacity: 0; visibility: hidden; transform: translateY(12px); }
 }
 
 /* footer */

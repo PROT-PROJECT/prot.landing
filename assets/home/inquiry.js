@@ -5,7 +5,7 @@
   if (!box || !box.showModal || !window.fetch) return;
   var root = document.documentElement, form = box.querySelector('form'), done = box.querySelector('.iq-done');
   var send = box.querySelector('.iq-send'), fail = box.querySelector('.iq-fail'), count = box.querySelector('.iq-n b');
-  var terms = box.querySelector('.iq-terms');
+  var terms = box.querySelector('.iq-terms'), more = box.querySelector('.iq-more'), body = box.querySelector('.iq-body');
   var f = form.elements, names = ['name', 'org', 'phone', 'email', 'agree'], id = '', busy = false;
 
   function check(n) {
@@ -38,6 +38,7 @@
   }, true);
   box.addEventListener('close', function () {
     root.classList.remove('iq-on');
+    setTerms(false);
     if (window.__lenis) window.__lenis.start();
     if (!done.hidden) { done.hidden = true; form.hidden = false; }
   });
@@ -50,9 +51,24 @@
     if ((e.target === box && downOut) || e.target.closest('[data-close]')) box.close();
   });
 
-  /* the terms float over the form: a click elsewhere or Esc closes them first */
-  box.addEventListener('click', function (e) { if (terms.open && !terms.contains(e.target)) terms.open = false; });
-  box.addEventListener('cancel', function (e) { if (terms.open) { e.preventDefault(); terms.open = false; } });
+  /* the terms open inside the consent box and the dialog grows with them; in a low window the message box gives up the missing height */
+  function fit() {
+    var t = f.message;
+    t.style.height = '';
+    body.classList.remove('is-tight');
+    if (terms.hidden || body.scrollHeight <= body.clientHeight) return;
+    body.classList.add('is-tight');
+    var over = body.scrollHeight - body.clientHeight;
+    if (over > 0) t.style.height = Math.max(46, t.offsetHeight - over) + 'px';
+  }
+  function setTerms(on) {
+    terms.hidden = !on;
+    more.textContent = on ? '내용 닫기' : '내용 보기';
+    more.setAttribute('aria-expanded', on);
+    fit();
+  }
+  more.addEventListener('click', function () { setTerms(terms.hidden); });
+  window.addEventListener('resize', function () { if (box.open) fit(); });
 
   form.addEventListener('input', function (e) {
     id = ''; /* changed text is a new inquiry */
@@ -72,12 +88,12 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: id, name: f.name.value, org: f.org.value, phone: f.phone.value, email: f.email.value, message: f.message.value, agree: f.agree.checked, website: f.website.value })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); }).then(function () {
-      form.reset(); id = '';
+      form.reset(); id = ''; setTerms(false);
       done.style.minHeight = form.offsetHeight + 'px'; /* same size as the form it replaces */
       form.hidden = true; done.hidden = false;
       if (box.open) done.querySelector('h3').focus(); else { done.hidden = true; form.hidden = false; }
     }, function () {
-      fail.hidden = false;
+      setTerms(false); fail.hidden = false;
     }).then(function () { busy = false; send.disabled = false; send.textContent = '도입 문의하기'; paint(); if (box.open && !fail.hidden) send.focus({ preventScroll: true }); });
   });
 })();
