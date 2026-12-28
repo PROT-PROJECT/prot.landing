@@ -16,9 +16,8 @@ html.iq-on { overflow: hidden; scrollbar-gutter: stable; }
 .iq-side h2 { font-size: 26px; line-height: 1.2; font-weight: 900; letter-spacing: -.04em; color: #fff; }
 .iq-side > p { display: none; }
 .iq-side :focus-visible, .iq-x:focus-visible { outline-color: #fff; outline-offset: -3px; border-radius: 999px; }
-.iq-side a:focus-visible { outline-offset: 3px; border-radius: 6px; }
 
-/* made to fit without scrolling: messages share a line with the labels, the terms and the failure notice float over the form,
+/* made to fit without scrolling: messages share a line with the labels, the failure notice covers the consent box,
    and the message box takes what height is left. Only a window lower than about 500px (a phone on its side) scrolls. */
 .iq-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 20px; }
 .iq form:not([hidden]) { display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 13px 10px; }
@@ -37,18 +36,16 @@ html.iq-on { overflow: hidden; scrollbar-gutter: stable; }
 .iq-f input:focus, .iq-f textarea:focus { outline: none; border-color: var(--ink); border-radius: 14px; background: var(--surface); }
 .iq-f [aria-invalid="true"] { border-color: var(--coral-btn); background: var(--tint); }
 
-.iq-ok { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; }
+.iq-ok { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; min-height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; }
 .iq-agree { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 15px; line-height: 1.4; font-weight: 700; letter-spacing: -.02em; color: var(--ink); cursor: pointer; }
 .iq-agree input { flex: none; appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid #C9CDD5; border-radius: 50%; background: center / 13px no-repeat; cursor: pointer; transition: background-color .2s, border-color .2s; }
 .iq-agree input:checked { border-color: var(--coral-btn); background-color: var(--coral-btn); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 7'/%3E%3C/svg%3E"); }
 .iq-agree input[aria-invalid="true"] { border-color: var(--coral-btn); }
 .iq-agree input:focus-visible { border-radius: 50%; }
 .iq-ok > .iq-err { position: absolute; left: 42px; top: -9px; padding: 0 6px; background: var(--surface); } /* sits on the border */
-.iq-terms { flex: none; font-size: 14px; line-height: 1.55; }
-.iq-terms summary { padding: 12px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
-.iq-terms summary::-webkit-details-marker { display: none; }
-.iq-terms ul { position: absolute; left: -1px; right: -1px; bottom: calc(100% + 13px); z-index: 2; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 22px 44px -18px rgba(16, 19, 26, .45); animation: iq-in .3s var(--ease); }
-.iq-terms li + li { margin-top: 3px; }
+.iq-more { flex: none; padding: 12px 0; border: 0; background: none; font-size: 14px; line-height: 1.55; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.iq-terms { flex: 0 0 100%; padding: 11px 0 13px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; }
+.iq-terms li + li { margin-top: 2px; }
 .iq-terms b { margin-right: 4px; font-weight: 700; color: var(--ink); }
 .iq-fail { position: absolute; inset: -4px -1px; z-index: 1; display: grid; place-content: center; padding: 0 14px; border-radius: 18px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.45; font-weight: 600; text-align: center; animation: iq-in .3s var(--ease); } /* like the app's dark toast */
 .iq-fail a { font-weight: 800; white-space: nowrap; }
@@ -65,7 +62,7 @@ html.iq-on { overflow: hidden; scrollbar-gutter: stable; }
 .iq-done p { margin-top: 8px; font-size: 16px; }
 .iq-done .btn { margin-top: 24px; min-width: 140px; cursor: pointer; }
 
-@media (max-width: 359px) { .iq-ok { gap: 6px; padding: 0 12px; } .iq-agree { gap: 8px; font-size: 14px; letter-spacing: -.04em; white-space: nowrap; } .iq-terms { font-size: 13px; } }
+@media (max-width: 359px) { .iq-ok { gap: 0 6px; padding: 0 12px; } .iq-agree { gap: 8px; font-size: 14px; letter-spacing: -.04em; white-space: nowrap; } .iq-more, .iq-terms { font-size: 13px; } }
 @media (max-width: 859px) and (min-height: 700px) {
   .iq-side { padding: 22px 64px 20px 20px; }
   .iq-side > p:not(.iq-call) { display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; font-weight: 500; }
@@ -81,8 +78,7 @@ html.iq-on { overflow: hidden; scrollbar-gutter: stable; }
   .iq-side h2 { font-size: 46px; line-height: 1.15; }
   .iq-side > p { display: block; margin-top: 16px; font-size: 17px; line-height: 1.6; font-weight: 500; }
   .iq-side > .iq-call { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .34); font-size: 16px; }
-  .iq-call a { display: block; width: fit-content; margin: 4px 0 2px; font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -.03em; text-decoration: none; font-variant-numeric: tabular-nums; }
-  .iq-call a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .iq-call b { display: block; margin: 4px 0 2px; font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .iq-call span { font-size: 15px; }
   .iq-body { padding: 60px 40px 36px; }
   .iq form:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
@@ -100,4 +96,12 @@ html.iq-on { overflow: hidden; scrollbar-gutter: stable; }
   .iq form:not([hidden]) { row-gap: 12px; }
   .iq-f input, .iq-f textarea { padding-block: 10px; }
   .iq-f textarea { height: clamp(52px, 100dvh - 480px, 150px); }
+}
+/* low window with the terms open (inquiry.js): closer spacing before the message box shrinks */
+.iq .is-tight { padding-top: 12px; padding-bottom: 12px; }
+.iq .is-tight form:not([hidden]) { row-gap: 7px; }
+.iq .is-tight .iq-l { margin-bottom: 4px; }
+@media (min-width: 860px) {
+  .iq .is-tight { padding-top: 46px; padding-bottom: 20px; }
+  .iq-terms li:nth-child(-n+3) { display: inline-block; margin: 0 14px 0 0; }
 }

@@ -44,8 +44,8 @@
     if (say && !say.hasAttribute('role')) say = null;
     b.addEventListener('click', function () {
       var done = function (ok) {
-        b.textContent = ok ? '복사했습니다' : b.getAttribute('data-copy');
-        if (say) say.textContent = ok ? '메일 주소를 복사했습니다' : '';
+        b.textContent = ok ? '복사됨' : '복사 실패';
+        if (say) say.textContent = ok ? '메일 주소를 복사했습니다' : '메일 주소를 복사하지 못했습니다';
         setTimeout(function () { b.textContent = label; if (say) say.textContent = ''; }, 2000);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -370,31 +370,50 @@ html.reel-on .st-card {
 .faq details p { padding: 0 56px 22px 24px; font-size: 16px; line-height: 1.7; }
 .faq summary:focus-visible { outline-offset: -3px; }
 
-/* ---------- contact: one centered coral card, sized by its content ---------- */
+/* ---------- contact: coral card, the form on the left, the other channels on a white sheet ---------- */
 html .section.contact { display: block; min-height: 0; margin: 0; padding: 12px 0 40px; border-radius: 0; background: none; color: inherit; }
-.ct-in { width: min(1180px, 100% - 24px); margin-inline: auto; padding: 56px 20px 48px; border-radius: 32px; background: #E8352B; color: #fff; text-align: center; }
-html .contact .ct-in .title { max-width: none; color: #fff; font-size: clamp(31px, 8.8vw, 44px); line-height: 1.2; letter-spacing: -.04em; }
-.contact .lead { max-width: 30em; margin: 16px auto 0; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; text-wrap: balance; }
-.ct-ways { display: grid; gap: 12px; margin-top: 32px; }
-.ct-way { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; padding: 0 24px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s; }
-.ct-way span { font-size: 15px; font-weight: 600; }
-.ct-way b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.ct-tel { background: #fff; color: #10131A; }
-.ct-tel:hover { background: #FFE9E5; }
-.ct-mail { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
-.ct-mail:hover { background: #fff; color: #10131A; }
-.ct-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 28px; margin-top: 22px; font-size: 15.5px; line-height: 1.6; }
-.ct-meta .copy { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15.5px; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.ct-in { display: grid; gap: 40px; width: min(1180px, 100% - 24px); margin-inline: auto; padding: 48px 12px 12px; border-radius: 32px; background: var(--coral-btn); color: #fff; }
+.ct-main { padding-inline: 14px; }
+html .contact .ct-in .title { max-width: none; color: #fff; font-size: clamp(26px, 8.2vw, 44px); line-height: 1.24; letter-spacing: -.04em; }
+html .contact .lead { max-width: none; margin: 16px 0 0; text-wrap: balance; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; }
+.ct-cta { width: 100%; min-height: 58px; margin-top: 28px; font-size: 17px; font-weight: 800; }
+.ct-list { padding: 4px 18px; border-radius: 22px; background: #fff; color: var(--ink); }
+.ct-list li { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+.ct-list li + li { border-top: 1px solid var(--line); }
+.ct-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--tint); color: var(--coral-btn); }
+.ct-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ct-ic--talk { background: #FEE500; color: #191600; }
+.ct-ic--talk svg { fill: currentColor; stroke: none; }
+.ct-list p { flex: 1; min-width: 0; line-height: 1.4; white-space: nowrap; }
+.ct-list b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ct-list p span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-2); }
+.ct-act { flex: none; display: flex; gap: 6px; }
+.ct-act a, .ct-act button { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: #E9EBEF; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .2s; }
+.ct-act a:hover, .ct-act button:hover { background: #DCDFE5; }
 .contact :focus-visible { outline-color: #fff; }
-@media (max-width: 359px) { .ct-way { gap: 8px; padding: 0 16px; } .ct-way span { font-size: 13.5px; } .ct-way b { font-size: 16px; } }
+.ct-list :focus-visible { outline-color: var(--ink); }
+@media (max-width: 374px) { .ct-ic { display: none; } .ct-list { padding-inline: 14px; } .ct-list b { font-size: 15px; } .ct-act a, .ct-act button { min-width: 68px; padding: 0 8px; font-size: 13.5px; } }
 @media (min-width: 720px) {
   html .section.contact { padding: 108px 0 clamp(40px, 8vh, 80px); }
-  .ct-in { width: min(1180px, 100% - 2 * var(--pad)); padding: clamp(48px, 11vh, 104px) 32px clamp(40px, 9vh, 84px); border-radius: 40px; }
-  html .contact .ct-in .title { font-size: clamp(40px, min(5vw, 10vh), 68px); }
-  .contact .lead { font-size: 19px; }
-  .ct-ways { display: flex; justify-content: center; margin-top: clamp(28px, 5.4vh, 48px); }
-  .ct-way { min-height: 68px; padding: 0 32px; gap: 18px; }
-  .ct-way b { font-size: 21px; }
+  .ct-in { width: min(1180px, 100% - 2 * var(--pad)); padding: 56px 20px 20px; border-radius: 40px; }
+  .ct-main { padding-inline: 28px; }
+  html .contact .ct-in .title { font-size: clamp(40px, 4vw, 54px); }
+  html .contact .lead { font-size: 18px; }
+  .ct-cta { width: auto; min-width: 196px; }
+  .ct-list { padding: 8px 28px; border-radius: 24px; }
+  .ct-list li { gap: 16px; padding: 24px 0; }
+  .ct-ic { width: 48px; height: 48px; }
+  .ct-list b { font-size: 19px; }
+  .ct-list p span { font-size: 14.5px; }
+  .ct-act a, .ct-act button { min-width: 84px; padding: 0 14px; font-size: 14.5px; }
+}
+@media (min-width: 1040px) {
+  .ct-in { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: stretch; gap: 32px; padding: 24px; }
+  .ct-main { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 40px clamp(20px, 3vw, 40px); }
+  html .contact .lead { margin-bottom: 32px; }
+  .ct-cta { margin-top: auto; }
+  .ct-list { display: grid; padding-block: 12px; }
+  .ct-list li { padding: 30px 0; }
 }
 
 /* nav and dock keep working over the card */
