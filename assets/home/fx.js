@@ -10,9 +10,11 @@
 
   /* ---------- section titles: words rise out of a mask ---------- */
   $$('.sec-head .title').forEach(function (h) {
-    var words = h.textContent.trim().split(/\s+/);
+    $$('br', h).forEach(function (br) { br.replaceWith(' \n '); }); /* a set line break is kept as a word of its own */
+    var words = h.textContent.trim().split(/[^\S\n]+/);
     h.textContent = '';
     words.forEach(function (w, i) {
+      if (w === '\n') { h.appendChild(document.createElement('br')); return; }
       var o = document.createElement('span'), s = document.createElement('span');
       o.className = 'w'; s.textContent = w; o.appendChild(s);
       h.appendChild(o);

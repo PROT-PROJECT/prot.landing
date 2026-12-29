@@ -5,10 +5,10 @@
   var root = document.documentElement;
 
   /* ---------- page indicator ---------- */
-  var rail = document.querySelector('.rail'), up = document.querySelector('.to-top'), fab = document.querySelector('.fab');
+  var rail = document.querySelector('.rail'), up = document.querySelector('.to-top'), fab = document.querySelector('.fab'), cue = document.querySelector('.cue');
   var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
   var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
-  var tick = false, last = -1;
+  var tick = false, last = -1, telling;
   function update() {
     tick = false;
     var y = window.pageYOffset, vh = window.innerHeight, max = root.scrollHeight - vh;
@@ -17,6 +17,7 @@
     var k = max > 0 && y >= max * 0.5 ? 1 : 0;
     if (up) { up.style.setProperty('--top', k); up.classList.toggle('on', !!k); }
     if (fab) fab.style.setProperty('--top', k); /* makes room for it */
+    if (cue) cue.classList.toggle('off', y > 40);
     var api = root.classList.contains('reel-on') && window.IBelow && window.IBelow.api && window.IBelow.api(), at = 0, prev = 0; /* in the plain column the reel's positions no longer exist */
     ids.forEach(function (id, i) {
       var el = document.getElementById(id), top, from;
@@ -26,7 +27,14 @@
       prev = id === 'turn' && api && api.yOf ? api.yOf('turn', 2) : top; /* the turntable has three rests: measure from its last */
     });
     if (y >= max - 2 && max > 0) at = ids.length - 1;
+    root.classList.toggle('past-hero', at > 0);
     if (at === last) return;
+    /* the new section's name stays beside its dot for two seconds */
+    if (last >= 0) {
+      rail.classList.add('tell');
+      clearTimeout(telling);
+      telling = setTimeout(function () { rail.classList.remove('tell'); }, 2000);
+    }
     last = at;
     links.forEach(function (a, i) {
       a.classList.toggle('past', i < at);
