@@ -213,6 +213,9 @@ html:not(.reel-on) .title .ln { display: block; }
   html:not(.reel-on) .ch { padding: 56px 0; gap: 28px; }
   html:not(.reel-on) .ch > * { min-width: 0; }
   html:not(.reel-on) .ch--hero { padding-top: calc(var(--nav-h) + 32px); }
+  html:not(.reel-on) .ch--hero .ch-main { text-align: center; }
+  html:not(.reel-on) .hero-sub { margin-inline: auto; text-wrap: balance; }
+  html:not(.reel-on) .hero-cta { justify-content: center; }
   html:not(.reel-on) .ch-main { order: 1; }
   html:not(.reel-on) .ch-shot { order: 2; }
   html:not(.reel-on) .ch-side { order: 3; }
