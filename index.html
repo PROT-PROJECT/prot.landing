@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/home/below.css">
 <link rel="stylesheet" href="assets/home/extras.css">
 <link rel="stylesheet" href="assets/home/inquiry.css">
+<link rel="stylesheet" href="assets/home/beacon.css">
 <script>(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');r.classList.add('js-anim');var seen=false;try{seen=sessionStorage.getItem('prot-seen')==='1'}catch(e){}if(!seen)r.classList.add('is-loading');window.__reelFail=setTimeout(function(){r.classList.remove('is-loading');r.classList.add('is-ready')},3000)})()</script>
 </head>
 <body>
@@ -76,6 +77,7 @@
     <li><a href="#turn"><i aria-hidden="true"></i><span>세 화면</span></a></li>
     <li><a href="#pricing"><i aria-hidden="true"></i><span>요금제</span></a></li>
     <li><a href="#start"><i aria-hidden="true"></i><span>도입 절차</span></a></li>
+    <li><a href="#beacon"><i aria-hidden="true"></i><span>비콘</span></a></li>
     <li><a href="#faq"><i aria-hidden="true"></i><span>FAQ</span></a></li>
     <li><a href="#contact"><i aria-hidden="true"></i><span>도입 문의</span></a></li>
   </ol>
@@ -188,11 +190,11 @@
       <div class="ch ch--hero" id="hero">
         <div class="ch-main">
           <h1>
-            <span class="ln" style="--i:0"><span>우리 헬스장만의</span></span>
-            <span class="ln" style="--i:1"><span>차별화된 운영 솔루션을</span></span>
-            <span class="ln" style="--i:2"><span>제공해드립니다.</span></span>
+            <span class="ln" style="--i:0"><span>회원과 소통하는 헬스장,</span></span>
+            <span class="ln" style="--i:1"><span>운동이 즐거워지는</span></span>
+            <span class="ln" style="--i:2"><span>시작입니다.</span></span>
           </h1>
-          <p class="hero-sub">프로티는 회원 앱, 트레이너 앱, 관리자 웹을 함께 쓰는 헬스장 전용 앱 서비스입니다. 회원은 출석, 센터 소식, 문의, PT 예약을 휴대폰에서 확인합니다.</p>
+          <p class="hero-sub">프로티(PROT)는 회원 앱, 트레이너 앱, 관리자 웹을 함께 쓰는 헬스장 전용 앱 서비스입니다. 회원은 앱에서 센터 소식을 받고 궁금한 점을 문의하며, PT 예약부터 운동 기록까지 한곳에서 챙깁니다.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#contact" data-inquiry aria-haspopup="dialog">도입 문의하기</a>
           </div>
@@ -382,9 +384,9 @@
             <h2 class="title" id="pricing-title">지점별 월 이용료</h2>
             <p class="plan-k">1개 지점 <span>트레이너 수 제한 없음</span></p>
             <p class="price"><span class="per">월</span><strong>159,000</strong><span class="won">원</span></p>
-            <p class="plan-note">부가세 별도, 신용·체크카드 월 정기결제</p>
+            <p class="plan-note">부가세 15,900원 별도, 실제 청구액 월 174,900원<br>신용·체크카드 월 정기결제</p>
             <a class="btn btn-primary" href="#contact" data-inquiry aria-haspopup="dialog">도입 문의하기</a>
-            <p class="price-foot">7일 안에 이용 이력이 없으면 전액 환불해 드립니다. <a href="refund/index.html">환불정책</a></p>
+            <p class="price-foot">결제 후 7일 이내에 해지하시면 이용한 회원이 없을 때 전액, 있을 때 50%를 환불해 드립니다. <a href="refund/index.html">환불정책</a></p>
           </div>
           <div class="pc-show">
             <div class="pc-dev" aria-hidden="true">
@@ -392,7 +394,7 @@
               <img class="dv dv-ph dv-mb" src="images/screen-member-home.png" alt="" width="416" height="900" loading="lazy">
               <img class="dv dv-ph dv-tr" src="images/screen-trainer-home.png" alt="" width="720" height="1558" loading="lazy">
             </div>
-            <p class="pc-cap">회원 앱, 트레이너 앱, 관리자 웹이 모두 포함됩니다.<br>거래 수수료 없음 · 비콘 무료 대여.</p>
+            <p class="pc-cap">회원 앱, 트레이너 앱, 관리자 웹이 모두 포함됩니다.<br>거래 수수료 없음 · 비콘 4대까지 무료 대여.</p>
           </div>
           <div class="plan--multi">
             <p><b>2개 지점 이상</b><span>도입 문의</span></p>
@@ -414,7 +416,7 @@
       <ol class="st-row">
         <li class="on"><span class="n">01</span><div><h3><button type="button" class="st-b" data-i="0">이용 신청</button></h3><p>메일이나 전화로 이용을 신청합니다.</p></div></li>
         <li><span class="n">02</span><div><h3><button type="button" class="st-b" data-i="1">결제 및 계정 개설</button></h3><p>결제 확인 후 1영업일 이내에 관리자 웹 계정을 열고 헬스장 가입 코드를 안내해 드립니다.</p></div></li>
-        <li><span class="n">03</span><div><h3><button type="button" class="st-b" data-i="2">센터 등록과 비콘 설치</button></h3><p>센터 정보와 회원권 상품을 등록하고, 출석용 비콘을 설치합니다.</p></div></li>
+        <li><span class="n">03</span><div><h3><button type="button" class="st-b" data-i="2">센터 등록과 비콘 설치</button></h3><p>센터 정보와 회원권 상품을 등록하고, 출석용 비콘을 설치합니다.</p><ol class="bf bf--in"><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5a9.900 9.900 0 0 0 0 14M19 5a9.900 9.900 0 0 1 0 14"/></svg></span><div><b>비콘</b><small>센터 내부에서 신호를 보냅니다</small></div></li><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>회원 앱</b><small>신호를 확인하고 체크인합니다</small></div></li><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M8 3.500v4M16 3.500v4M8.500 13.500l2.500 2.500 4.500-4.500"/></svg></span><div><b>출석 달력</b><small>체크인한 날이 표시됩니다</small></div></li></ol></div></li>
         <li><span class="n">04</span><div><h3><button type="button" class="st-b" data-i="3">결제 업체 등록</button></h3><p>회원 결제를 받을 수 있도록 프로티가 결제대행사(토스페이먼츠)에 센터 등록을 요청합니다.</p></div></li>
         <li><span class="n">05</span><div><h3><button type="button" class="st-b" data-i="4">직원·회원 안내</button></h3><p>가입 코드로 트레이너를 초대하고 사용법을 안내해 드립니다. 회원은 휴대폰 번호나 SNS 계정으로 가입하고 우리 센터를 고르면 됩니다.</p></div></li>
       </ol>
@@ -423,10 +425,33 @@
         <div class="st-ph" id="st-ph"></div>
         <div class="st-card" data-i="0"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>메일을 보냈습니다</b><small>받는 사람 contact@prot.co.kr</small></div>
         <div class="st-card" data-i="1"><p class="sk-k">다음 안내</p><b>헬스장 가입 코드</b><small>계정이 열리면 가입 코드를 안내해 드립니다</small></div>
-        <div class="st-card" data-i="2"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>출석용 비콘을 설치했습니다</b><small>체크인하면 출석 달력에 남습니다</small></div>
+        <div class="st-card st-card--bc" data-i="2"><div class="bf-dev"><i></i><i></i><img src="images/beacon.webp" alt="" width="640" height="640" loading="lazy"></div><ol class="bf"><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5a9.900 9.900 0 0 0 0 14M19 5a9.900 9.900 0 0 1 0 14"/></svg></span><div><b>비콘</b><small>센터 내부에서 신호를 보냅니다</small></div></li><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>회원 앱</b><small>신호를 확인하고 체크인합니다</small></div></li><li><span class="bf-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M8 3.500v4M16 3.500v4M8.500 13.500l2.500 2.500 4.500-4.500"/></svg></span><div><b>출석 달력</b><small>체크인한 날이 표시됩니다</small></div></li></ol></div>
         <div class="st-card" data-i="3"><span class="sk-big"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><b>센터 등록을 요청했습니다</b><small>프로티가 토스페이먼츠에 요청합니다</small></div>
         <div class="st-card" data-i="4"><p class="sk-k">헬스장 가입 코드</p><div class="sk-code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i></div><small>트레이너는 이 코드로 센터에 들어옵니다</small></div>
         <p class="caption st-cap">예시 화면입니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beacon: the device itself, in 3D (beacon.js) -->
+  <section class="section beacon" id="beacon" aria-labelledby="beacon-title">
+    <div class="container bc-grid">
+      <figure class="bc-fig">
+        <div class="bc-view">
+          <i class="bc-wave" aria-hidden="true"></i><i class="bc-wave" aria-hidden="true"></i><i class="bc-wave" aria-hidden="true"></i>
+          <img src="images/beacon.webp" alt="" width="640" height="640" loading="lazy">
+          <canvas role="img" aria-label="가운데에 PROT 로고가 있는 흰색 사각형 비콘 3D 이미지"></canvas>
+        </div>
+        <figcaption class="caption">이해를 돕기 위한 이미지로, 로고 표시는 실제 제품과 다를 수 있습니다.</figcaption>
+      </figure>
+      <div>
+        <h2 class="title" id="beacon-title">센터 내부에 두는<br>출석용 비콘입니다.</h2>
+        <p class="lead">비콘은 가까운 휴대폰에 블루투스 신호를 보내는 작은 장치입니다. 회원이 센터에 오면 앱이 이 신호를 확인하고 체크인을 받습니다.</p>
+        <dl class="bc-spec">
+          <div><dt>크기</dt><dd>가로·세로 72mm, 두께 22mm</dd></div>
+          <div><dt>전원</dt><dd>AA 건전지 4개로 작동합니다.</dd></div>
+          <div><dt>비용</dt><dd>무료로 빌려드립니다.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -446,11 +471,11 @@
         </details>
         <details>
           <summary>출입 시스템을 바꿔야 하나요?</summary>
-          <p>아니요. 기존 출입 시스템은 그대로 씁니다. 앱 출석만 비콘으로 확인하고, 비콘은 무료로 빌려드립니다.</p>
+          <p>아니요. 기존 출입 시스템은 그대로 씁니다. 앱 출석만 비콘으로 확인하고, 비콘은 지점당 4대까지 무료로 빌려드립니다. 5대째부터는 설치 전에 별도 견적을 안내해 드립니다.</p>
         </details>
         <details>
           <summary>출석은 어떻게 확인되나요?</summary>
-          <p>센터 입구에 둔 비콘의 신호를 회원 휴대폰이 감지하고, 회원이 앱에서 체크인을 누르면 출석 달력에 남습니다. 비콘은 가까운 휴대폰에 블루투스 신호를 보내는 작은 장치입니다.</p>
+          <p>센터 내부에 둔 비콘의 신호를 회원 휴대폰이 감지하고, 회원이 앱에서 체크인을 누르면 출석 달력에 남습니다. 비콘은 가까운 휴대폰에 블루투스 신호를 보내는 작은 장치입니다.</p>
         </details>
         <details>
           <summary>거래 수수료가 있나요?</summary>
@@ -458,7 +483,7 @@
         </details>
         <details>
           <summary>사용을 중단하면 데이터는 어떻게 되나요?</summary>
-          <p>사용을 중단하시면 앱에 있는 센터와 회원 데이터는 삭제되고, 회원분들은 앱을 쓸 수 없게 됩니다.</p>
+          <p>해지를 접수하면 회원과 트레이너에게 서비스 종료일을 알려 드립니다. 자료는 운영 종료일부터 30일간 지점 대표님이 재인증 후 내려받으실 수 있습니다. 운영이 끝나면 회원분들은 그 지점의 앱 서비스를 쓸 수 없습니다.</p>
         </details>
         <details>
           <summary>회원은 어떻게 서비스를 이용하나요?</summary>
@@ -479,7 +504,7 @@
       <ul class="ct-list">
         <li>
           <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.2 4H5.6A1.6 1.6 0 0 0 4 5.7C4.5 13.400 10.600 19.500 18.300 20A1.600 1.600 0 0 0 20 18.400V15.800L15.800 14.200L14 16.200A12.500 12.500 0 0 1 7.800 10L9.800 8.200Z"/></svg></span>
-          <p><b>070-5236-4827</b><span>연중무휴 09:00~24:00</span></p>
+          <p><b>070-5236-4827</b><span>평일 09:00~22:00 (주말·공휴일 제외)</span></p>
           <div class="ct-act"><a href="tel:07052364827">전화 걸기</a></div>
         </li>
         <li>
@@ -515,25 +540,26 @@
   <div class="iq-side">
     <h2 id="iq-title">도입 문의</h2>
     <p>센터 규모와 지금 고민을 알려 주시면 도입 방법을 안내해 드립니다.</p>
-    <p class="iq-call">전화로 문의하셔도 됩니다.<b>070-5236-4827</b><span>연중무휴 09:00~24:00</span></p>
+    <p class="iq-call">전화로 문의하셔도 됩니다.<b>070-5236-4827</b><span>평일 09:00~22:00 (주말·공휴일 제외)</span></p>
+    <a class="iq-talk" href="https://pf.kakao.com/_xfsGkX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의하기 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4C6.900 4 3 7.200 3 11.100c0 2.500 1.600 4.700 4.100 6L6.200 20.400c-.1.4.3.6.6.4l3.900-2.600c.4 0 .9.1 1.300.1 5.100 0 9-3.200 9-7.200S17.100 4 12 4Z"/></svg><span>카카오톡 문의<i>하기</i></span></a>
   </div>
   <div class="iq-body">
     <form novalidate>
-      <div class="iq-f">
-        <div class="iq-l"><label for="iq-name">성명 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-name-err" hidden></p></div>
-        <input id="iq-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="성함" required aria-describedby="iq-name-err">
-      </div>
-      <div class="iq-f">
-        <div class="iq-l"><label for="iq-org">소속 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-org-err" hidden></p></div>
-        <input id="iq-org" name="org" type="text" autocomplete="organization" maxlength="100" placeholder="센터 이름" required aria-describedby="iq-org-err">
-      </div>
       <div class="iq-f">
         <div class="iq-l"><label for="iq-phone">연락처 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-phone-err" hidden></p></div>
         <input id="iq-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="01012345678" required aria-describedby="iq-phone-err">
       </div>
       <div class="iq-f">
-        <div class="iq-l"><label for="iq-email">이메일 <i aria-hidden="true">*</i></label><p class="iq-err" id="iq-email-err" hidden></p></div>
-        <input id="iq-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required aria-describedby="iq-email-err">
+        <div class="iq-l"><label for="iq-org">헬스장명</label></div>
+        <input id="iq-org" name="org" type="text" autocomplete="organization" maxlength="100" placeholder="선택 입력">
+      </div>
+      <div class="iq-f">
+        <div class="iq-l"><label for="iq-name">성명</label></div>
+        <input id="iq-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="선택 입력">
+      </div>
+      <div class="iq-f">
+        <div class="iq-l"><label for="iq-email">이메일</label><p class="iq-err" id="iq-email-err" hidden></p></div>
+        <input id="iq-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="선택 입력" aria-describedby="iq-email-err">
       </div>
       <div class="iq-f iq-wide">
         <div class="iq-l"><label for="iq-message">문의내용</label><p class="iq-n"><b>0</b>/500</p></div>
@@ -541,17 +567,29 @@
       </div>
       <div class="iq-hp" aria-hidden="true"><label>비워 두세요 <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="iq-ok">
-      <label class="iq-agree"><input type="checkbox" name="agree" required aria-describedby="iq-agree-err">개인정보 수집·이용 동의</label>
-      <p class="iq-err" id="iq-agree-err" hidden></p>
-      <button type="button" class="iq-more" aria-expanded="false" aria-controls="iq-terms">내용 보기</button>
+        <label class="iq-agree"><input type="checkbox" name="agree" required aria-describedby="iq-agree-err">개인정보 수집·이용 동의</label>
+        <p class="iq-err" id="iq-agree-err" hidden></p>
+        <button type="button" class="iq-more" aria-expanded="false" aria-controls="iq-terms" aria-label="개인정보 수집·이용 내용">내용 보기</button>
         <ul class="iq-terms" id="iq-terms" hidden>
           <li><b>목적</b> 도입 문의 확인과 답변</li>
-          <li><b>항목</b> 성명, 소속, 연락처, 이메일, 문의내용</li>
+          <li><b>항목</b> 필수 연락처, 선택 헬스장명·성명·이메일·문의내용</li>
           <li><b>보유 기간</b> 상담이 끝나면 지체 없이 파기</li>
-          <li><b>메일 발송</b> Resend(미국)를 통해 전송하며, 발송 기록은 30일 뒤 삭제</li>
-          <li>동의하지 않으셔도 되며, 이 경우 전화나 메일로 문의하실 수 있습니다. <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a></li>
+          <li>동의하지 않으셔도 되며, 이 경우 <a href="tel:07052364827">070-5236-4827</a>로 문의해 주세요. <a href="privacy/index.html" target="_blank" rel="noopener">개인정보처리방침</a></li>
         </ul>
-      <p class="iq-fail" role="alert" hidden><span>보내지 못했습니다. 다시 시도하시거나 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요.</span></p>
+      </div>
+      <div class="iq-ok">
+        <label class="iq-agree"><input type="checkbox" name="overseas" required aria-describedby="iq-overseas-err">개인정보 국외 이전 동의</label>
+        <p class="iq-err" id="iq-overseas-err" hidden></p>
+        <button type="button" class="iq-more" aria-expanded="false" aria-controls="iq-terms2" aria-label="개인정보 국외 이전 내용">내용 보기</button>
+        <ul class="iq-terms" id="iq-terms2" hidden>
+          <li><b>받는 곳</b> Vercel Inc.(미국, privacy@vercel.com), Plus Five Five, Inc.(Resend, 미국, privacy@resend.com), Google LLC(미국 등)</li>
+          <li><b>항목</b> 문의 창에 입력한 내용</li>
+          <li><b>목적</b> 문의 접수, 메일 발송, 메일 보관</li>
+          <li><b>시기·방법</b> 문의를 보낼 때 암호화된 통신으로 전송</li>
+          <li><b>보유 기간</b> Vercel은 전송 처리 후 저장하지 않음, Resend 30일(백업 7일 별도), Google 메일함은 상담 종료 시까지</li>
+          <li>동의하지 않으시면 문의 창을 쓸 수 없으니 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요. <a href="privacy/index.html#p5" target="_blank" rel="noopener">자세히 보기</a></li>
+        </ul>
+        <p class="iq-fail" role="alert" hidden><span>보내지 못했습니다. 다시 시도하시거나 <a href="tel:07052364827">070-5236-4827</a>로 전화해 주세요.</span></p>
       </div>
       <button type="submit" class="btn btn-primary iq-send is-wait">도입 문의하기</button>
     </form>
@@ -571,8 +609,9 @@
       <a href="privacy/index.html"><strong>개인정보처리방침</strong></a>
       <a href="refund/index.html">환불정책</a>
       <a href="#contact">고객지원</a>
+      <a href="notice/index.html">개정 공지</a>
     </nav>
-    <p class="sf-biz"><span>프로티 (PROT)</span><span>대표 김주한</span><span>사업자등록번호 772-04-03487 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7720403487" target="_blank" rel="noopener">사업자정보 확인</a></span><span>호스팅 GitHub, Inc.</span></p>
+    <p class="sf-biz"><span>프로티 (PROT)</span><span>대표 김주한</span><span>사업자등록번호 772-04-03487</span><span>호스팅 Vercel Inc.</span></p>
     <p class="sf-biz"><span><a href="tel:07052364827">070-5236-4827</a></span><span><a href="mailto:contact@prot.co.kr">contact@prot.co.kr</a></span></p>
     <p class="sf-copy">Copyright 2026. PROT All rights reserved.</p>
   </div>
@@ -583,6 +622,7 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/home/beacon.js" defer></script>
 <script src="assets/home/below.js" defer></script>
 <script src="assets/home/app.js" defer></script>
 <script src="assets/home/fx.js" defer></script>

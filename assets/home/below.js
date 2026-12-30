@@ -396,7 +396,10 @@
   var UI = [
     '<div class="st-ui on"><div class="su-top"><span class="x">취소</span><b>새 메일</b><span class="go">보내기</span></div><div class="su-field"><small>받는 사람</small>contact@prot.co.kr</div><div class="su-field"><small>제목</small>PROT 도입 상담</div><div class="su-body">안녕하세요.<br>PROT 도입 상담을 신청합니다.</div></div>',
     '<div class="st-ui"><div class="su-top"><span class="x"></span><b>PROT Admin</b><span class="x"></span></div><div class="su-big">' + arrow + '</div><h4 class="su-center">계정이 열렸습니다</h4><p class="su-k su-center">결제 확인 후 1영업일 이내</p><div class="su-row"><span class="su-chk">' + arrow + '</span>결제 확인</div><div class="su-row"><span class="su-chk">' + arrow + '</span>PROT Admin 계정 개설</div><div class="su-row"><span class="su-chk">' + arrow + '</span>센터 설정 시작</div><div class="su-btn">관리자 웹 열기</div></div>',
-    '<div class="st-ui"><div class="su-top"><span class="x"></span><b>PROT Admin</b><span class="x"></span></div><h4>센터 등록</h4><p class="su-k">회원권 상품과 비콘을 준비합니다</p><div class="su-row"><span class="su-chk">' + arrow + '</span>센터 정보</div><div class="su-row"><span class="su-chk">' + arrow + '</span>회원권 상품</div><div class="su-row"><span class="su-chk">' + arrow + '</span>출석용 비콘</div><div class="su-btn">저장</div></div>',
+    '<div class="st-ui st-ui--bc"><div class="su-top"><span class="x"></span><b>회원 앱</b><span class="x"></span></div><h4>출석 체크인</h4><p class="su-k">우리 센터</p>' +
+      '<section class="sb"><div class="sb-find"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5a9.900 9.900 0 0 0 0 14M19 5a9.900 9.900 0 0 1 0 14"/></svg></div><b>비콘 신호를 찾고 있습니다</b><small>센터 내부에서 확인합니다</small></section>' +
+      '<section class="sb"><div class="sb-in"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg></div><b>센터에 도착했습니다</b><small>아래 버튼을 눌러 주세요</small><div class="su-btn">체크인</div></section>' +
+      '<section class="sb"><div class="sb-cal"><i>1</i><i class="o">2</i><i>3</i><i>4</i><i class="o">5</i><i>6</i><i class="o">7</i><i>8</i><i class="o">9</i><i>10</i><i>11</i><i class="o">12</i><i>13</i><i class="now">14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i></div><div class="su-toast"><span class="su-chk">' + arrow + '</span>출석이 기록됐습니다</div></section></div>',
     '<div class="st-ui"><div class="su-top"><span class="x"></span><b>PROT Admin</b><span class="x"></span></div><h4>결제 업체 등록</h4><p class="su-k">회원 결제를 받기 위한 등록입니다</p><div class="su-field"><small>결제대행사</small>토스페이먼츠</div><div class="su-field"><small>상태</small>등록 요청 중</div></div>',
     '<div class="st-ui"><div class="su-top"><span class="x">‹</span><b>회원 가입</b><span class="x"></span></div><h4>우리 센터 고르기</h4><p class="su-k">휴대폰 번호나 SNS 계정으로 가입합니다</p><div class="su-field"><small>휴대폰 번호</small>010 - ···· - ····</div><div class="su-pick">우리 센터<span class="su-chk">' + arrow + '</span></div><div class="su-ghost"><i></i><i></i></div><div class="su-ghost"><i></i><i></i></div><div class="su-btn">가입하기</div></div>'
   ];
@@ -416,6 +419,7 @@
         ph.style.setProperty('--lean', (dir * 10) + 'deg');
         setTimeout(function () { ph.style.setProperty('--lean', '0deg'); }, 380);
       }
+      if (i === 2 && cur !== 2 && window.IBeacon) window.IBeacon.play();
       cur = i;
     }
     $$('.st-b').forEach(function (b) {
@@ -431,7 +435,7 @@
       (function next(i) {
         if (!auto || i > 4) return;
         go(i, false);
-        timer = setTimeout(function () { next(i + 1); }, 2300);
+        timer = setTimeout(function () { next(i + 1); }, i === 2 ? 5900 : 2300); /* the beacon step has three phases of its own */
       })(0);
     }
     go(0, false);
@@ -455,8 +459,14 @@
     gsap.set(cards, { autoAlpha: 0, yPercent: -50, y: 30, scale: 0.86 });
     gsap.set(cards[0], { autoAlpha: 1, y: 0, scale: 1 });
     gsap.set(rows, { '--bar': function (i) { return i ? 0 : 1; } });
+    var atBeacon = false;
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
+      onUpdate: function () {                                /* the beacon flow starts over each time its step comes up */
+        var t = this.time(), on = t > 1.4 && t < 2.4;
+        if (on && !atBeacon && window.IBeacon) window.IBeacon.play();
+        atBeacon = on;
+      },
       scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 1.25 * START_END / 3); }, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true }
     });
     [0.3, 1.2, 2.1, 3.0].forEach(function (t, i) {
