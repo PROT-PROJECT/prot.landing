@@ -83,7 +83,7 @@
   /* ---------- nav shows where you are ---------- */
   var reelApi = null;
   var navLinks = $$('.menu-panel a[href^="#"]');
-  var marks = ['pricing', 'start', 'faq', 'contact'].map(function (id) { return document.getElementById(id); });
+  var marks = ['pricing', 'start', 'beacon', 'faq', 'contact'].map(function (id) { return document.getElementById(id); });
   var navTick = false;
   function navNow() {
     navTick = false;
@@ -93,7 +93,7 @@
       id = t >= k.pricing ? 'pricing' : '';
     } else {
       marks.forEach(function (el) { if (el && el.getBoundingClientRect().top <= line) id = el.id; });
-      if (id === 'start') id = ''; /* the process belongs to no menu item */
+      if (id === 'start' || id === 'beacon') id = ''; /* the process and the beacon belong to no menu item */
     }
     navLinks.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + id); });
   }
@@ -502,9 +502,9 @@
 
   /* ---------- snap: on wide screens a scroll always comes to rest on a whole screen ----------
      Rests are the reel's chapter stops and every section after it. A section taller than the window is a
-     range you can scroll through freely. Anywhere between two rests, the page glides on in the direction
-     you were going, so one flick of the wheel moves exactly one screen. */
-  var rests = [], gliding = false, glideTo = null, wheelT = 0, scrollT = 0, cameFrom = null, barDrag = false;
+     range you can scroll through freely. The wheel never moves the page by itself: one flick turns exactly
+     one screen. Whatever else leaves the page between two rests (scrollbar, touch) glides on to one. */
+  var rests = [], gliding = false, glideTo = null, scrollT = 0, cameFrom = null, barDrag = false, glideBy = 0;
   var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   function measureRests() {
     rests = [];
@@ -522,8 +522,8 @@
   }
   /* every scroll the page makes by itself goes through here: while it runs, the snap keeps its hands off */
   function travel(y, dur, easing, done) {
-    gliding = true; glideTo = y; cameFrom = null;
-    clearTimeout(wheelT); clearTimeout(scrollT);
+    gliding = true; glideTo = y; cameFrom = null; glideBy = performance.now() + dur * 1000 + 300;
+    clearTimeout(scrollT);
     var end = function () { gliding = false; if (done) done(); };
     if (lenis) {
       var o = { duration: dur, force: true, onComplete: end };
@@ -556,7 +556,40 @@
     }
   }
   function userMoved() { gliding = false; if (cameFrom == null) cameFrom = window.pageYOffset; }
-  window.addEventListener('wheel', function () { userMoved(); clearTimeout(wheelT); wheelT = setTimeout(settle, 150); }, { passive: true });
+  /* wheel: one flick, one screen. Everything that arrives while the page turns is dropped, and so is the fading
+     tail a trackpad keeps sending afterwards. A new flick is a pause, a turn back, a clear push, or a mouse wheel
+     still being rolled (full, even notches). Capture phase, so Lenis never sees the events handled here. */
+  var wLast = 0, wSize = 0, wDir = 0, wSum = 0, wSpent = false;
+  window.addEventListener('wheel', function (e) {
+    if (!rests.length || e.ctrlKey || root.classList.contains('iq-on') || root.classList.contains('is-loading')) { userMoved(); return; }
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!e.deltaY || (reelApi && reelApi.drag)) return;
+    var now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+    var size = Math.abs(d), dir = d > 0 ? 1 : -1;
+    var fresh = now - wLast > 140 || dir !== wDir || size > wSize * 1.6 + 8 || (size >= 100 && size === wSize);
+    wLast = now; wSize = size; wDir = dir;
+    if (gliding && now < glideBy) { wSpent = true; return; }
+    gliding = false; /* a glide that was cut short never reports its end */
+    if (fresh) { wSpent = false; wSum = 0; }
+    if (wSpent) return;
+    var y = lenis ? lenis.targetScroll : window.pageYOffset, i, r;
+    for (i = 0; i < rests.length; i++) {
+      r = rests[i];
+      if (dir > 0 ? y >= r[0] - 2 && y < r[1] - 2 : y > r[0] + 2 && y <= r[1] + 2) {
+        /* inside a section longer than the window: scroll it, and stop at its edge */
+        var to = Math.max(r[0], Math.min(r[1], y + d));
+        if (to === r[0] || to === r[1]) wSpent = true;
+        if (lenis) lenis.scrollTo(to, { lerp: 0.1, force: true }); else window.scrollTo(0, to);
+        return;
+      }
+    }
+    wSum += size;
+    if (wSum < 12) return; /* a finger resting on the trackpad */
+    wSpent = true;
+    stepRest(dir);
+  }, { passive: false, capture: true });
   window.addEventListener('touchstart', userMoved, { passive: true });
   /* keys move one screen at a time; inside a section longer than the window they scroll as usual */
   function stepRest(dir) {

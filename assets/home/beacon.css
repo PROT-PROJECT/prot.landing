@@ -1,0 +1,90 @@
+/* PROT landing: the attendance beacon (section #beacon) and the flow in step 03 of the process. See beacon.js. */
+
+/* ---------- section ---------- */
+.bc-grid { display: grid; gap: 28px; }
+.bc-view { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin-inline: auto; }
+.bc-view::before { content: ""; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 138, 92, .26), rgba(255, 66, 56, .08) 58%, rgba(255, 66, 56, 0)); }
+.bc-view::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(16, 19, 26, .26), rgba(16, 19, 26, 0)); }
+.bc-view canvas, .bc-view img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+.bc-view canvas { opacity: 0; cursor: grab; touch-action: pan-y; }
+.bc-view.is-drag canvas { cursor: grabbing; }
+.bc-view.is-live canvas { opacity: 1; }
+.bc-view.is-live img { visibility: hidden; }
+.bc-wave { position: absolute; inset: 8%; border: 2px solid var(--coral); border-radius: 50%; opacity: 0; animation: bc-wave 4.2s linear infinite; }
+.bc-wave:nth-child(2) { animation-delay: 1.4s; }
+.bc-wave:nth-child(3) { animation-delay: 2.8s; }
+@keyframes bc-wave { 0% { transform: scale(.55); opacity: 0; } 25% { opacity: .42; } 100% { transform: scale(1.22); opacity: 0; } }
+.bc-fig .caption { position: relative; z-index: 1; text-align: center; }
+.bc-spec { margin-top: 28px; border-top: 1px solid var(--line); }
+.bc-spec > div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.bc-spec dt { font-weight: 800; color: var(--ink); }
+.bc-spec dd { color: var(--ink-2); }
+@media (min-width: 900px) {
+  .bc-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 72px; align-items: center; }
+  .bc-view { width: min(100%, 540px, 100vh - 230px); }
+  .bc-spec > div { grid-template-columns: 96px 1fr; padding: 18px 0; font-size: 17px; }
+}
+
+/* ---------- step 03: three parts, the active one lit ([data-bf] on .start) ---------- */
+.bf { display: grid; }
+.bf li { position: relative; display: grid; grid-template-columns: 2.5em 1fr; gap: 0 .7em; align-items: center; padding: .5em 0; border: 0; }
+.bf li + li::before { content: ""; position: absolute; left: 1.2em; top: -.45em; width: 2px; height: .9em; margin-left: 0; background: var(--line); transition: background-color .3s; }
+.bf-ic { display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: #F1F2F5; color: #5A5F69; transition: background-color .3s, color .3s; }
+.bf-ic svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bf b { display: block; font-size: 1em; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.bf small { display: block; font-size: .86em; line-height: 1.4; color: var(--ink-2); }
+[data-bf="0"] .bf li:nth-child(1) .bf-ic, [data-bf="1"] .bf li:nth-child(2) .bf-ic, [data-bf="2"] .bf li:nth-child(3) .bf-ic { background: var(--coral-btn); color: #fff; }
+[data-bf="1"] .bf li:nth-child(2)::before, [data-bf="2"] .bf li:nth-child(n+2)::before { background: var(--coral); }
+
+/* wide: the beacon stands on top of the card and its signal runs to the phone */
+html.reel-on .st-card--bc { padding-top: 5.2em; }
+.bf-dev { position: relative; }
+.st-card--bc .bf-dev { position: absolute; left: 50%; top: -5.4em; width: 10.4em; height: 10.4em; margin-left: -5.2em; }
+.bf-dev img { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 1em 1em rgba(16, 19, 26, .2)); }
+.bf-dev i { position: absolute; inset: 12%; border: 2px solid var(--coral); border-radius: 50%; opacity: 0; }
+[data-bf="0"] .bf-dev i { animation: bc-ping 1.7s ease-out infinite; }
+[data-bf="0"] .bf-dev i + i { animation-delay: .45s; }
+@keyframes bc-ping { 0% { transform: scale(.8); opacity: 0; } 25% { opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+
+/* small: the same three under the step's own text */
+.st-row .bf--in { margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; }
+.st-row .bf--in li { grid-template-columns: 2.5em 1fr; gap: 0 .7em; padding: .5em 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+.st-row .bf--in li + li::before { right: auto; transform: none; }
+.st-row .bf--in li:first-child::before { display: none; }
+.bf--in .bf-dev { width: 2.5em; height: 2.5em; }
+.bf--in .bf-dev img { transform: scale(1.35); filter: none; }
+html.reel-on .bf--in { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* the phone in step 03: the member app looks for the signal, takes the check-in, stamps the calendar */
+.sb { position: absolute; left: 1em; right: 1em; top: 8.6em; bottom: 1em; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; transform: translateY(.8em); transition: opacity .35s, transform .5s var(--ease); }
+[data-bf="0"] .sb:nth-of-type(1), [data-bf="1"] .sb:nth-of-type(2), [data-bf="2"] .sb:nth-of-type(3), .start:not([data-bf]) .sb:nth-of-type(3) { opacity: 1; transform: none; }
+.sb > b { margin-top: 1.1em; font-size: 1.1em; font-weight: 800; letter-spacing: -.03em; }
+.sb > small { font-size: .84em; color: var(--muted); }
+.sb-find { position: relative; display: grid; place-items: center; width: 7em; height: 7em; margin-top: 2em; }
+.sb-find i { position: absolute; inset: 0; border: 2px solid var(--coral); border-radius: 50%; animation: bc-ping 1.7s ease-out infinite; }
+.sb-find i + i { animation-delay: .55s; }
+.sb-find svg, .sb-in svg { width: 2.6em; height: 2.6em; fill: none; stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sb-in { display: grid; place-items: center; width: 7em; height: 7em; margin-top: 2em; border-radius: 50%; background: var(--tint); }
+.sb .su-btn { width: 100%; }
+[data-bf="1"] .sb .su-btn { animation: sb-tap .5s 1s var(--ease); }
+@keyframes sb-tap { 40% { transform: scale(.93); background: var(--coral-deep); } }
+.sb-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35em .1em; width: 100%; margin-top: .4em; padding: .9em .5em; border: 1px solid var(--line); border-radius: 1.1em; background: var(--surface); font-size: .84em; font-weight: 700; }
+.sb-cal i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font-style: normal; color: var(--ink-2); }
+.sb-cal .o { background: var(--blush); color: var(--ink); }
+.sb-cal .now { background: var(--coral-btn); color: #fff; }
+[data-bf="2"] .sb-cal .now { animation: sb-stamp .6s .25s var(--ease) backwards; }
+@keyframes sb-stamp { from { transform: scale(2.1); opacity: 0; } }
+.sb .su-toast { left: 0; right: 0; bottom: 0; text-align: left; }
+
+/* ---------- KakaoTalk in the inquiry dialog ---------- */
+.iq-talk { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; background: #FEE500; color: #191600; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; transition: background-color .2s; }
+.iq-talk:hover { background: #F2DA00; }
+.iq-talk svg { width: 19px; height: 19px; fill: currentColor; }
+.iq-talk i { font-style: normal; }
+.iq-side { position: relative; }
+@media (max-width: 859px) {
+  .iq-talk { position: absolute; right: 60px; top: 12px; min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .iq-talk i { display: none; }
+}
+@media (max-width: 359px) { .iq-talk { right: 54px; padding: 0 12px; font-size: 13.5px; } .iq-talk svg { display: none; } }
+@media (min-width: 860px) { .iq-talk { flex: none; margin-top: 18px; min-height: 52px; font-size: 16px; } }

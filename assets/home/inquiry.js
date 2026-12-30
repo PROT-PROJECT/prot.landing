@@ -5,13 +5,14 @@
   if (!box || !box.showModal || !window.fetch) return;
   var root = document.documentElement, form = box.querySelector('form'), done = box.querySelector('.iq-done');
   var send = box.querySelector('.iq-send'), fail = box.querySelector('.iq-fail'), count = box.querySelector('.iq-n b');
-  var terms = box.querySelector('.iq-terms'), more = box.querySelector('.iq-more'), body = box.querySelector('.iq-body');
-  var f = form.elements, names = ['name', 'org', 'phone', 'email', 'agree'], id = '', busy = false;
+  var mores = [].slice.call(box.querySelectorAll('.iq-more')), body = box.querySelector('.iq-body');
+  var f = form.elements, names = ['phone', 'email', 'agree', 'overseas'], id = '', busy = false;
 
   function check(n) {
     var v = f[n].value.trim();
     if (n === 'agree') return f.agree.checked ? '' : '동의해 주세요';
-    if (!v) return '필수입니다'; /* short: it shares a line with the label, so the dialog never grows */
+    if (n === 'overseas') return f.overseas.checked ? '' : '미동의 시 전화로 문의해 주세요';
+    if (!v) return n === 'phone' ? '필수입니다' : ''; /* short: it shares a line with the label, so the dialog never grows */
     if (n === 'phone') { var d = v.replace(/\D/g, '').length; return /^[\d\s()+.-]+$/.test(v) && d >= 8 && d <= 13 ? '' : '잘못된 번호'; }
     if (n === 'email') return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v) ? '' : '잘못된 주소';
     return '';
@@ -56,18 +57,24 @@
     var t = f.message;
     t.style.height = '';
     body.classList.remove('is-tight');
-    if (terms.hidden || body.scrollHeight <= body.clientHeight) return;
+    if (!box.querySelector('.iq-terms:not([hidden])') || body.scrollHeight <= body.clientHeight) return;
     body.classList.add('is-tight');
     var over = body.scrollHeight - body.clientHeight;
     if (over > 0) t.style.height = Math.max(46, t.offsetHeight - over) + 'px';
   }
-  function setTerms(on) {
-    terms.hidden = !on;
-    more.textContent = on ? '내용 닫기' : '내용 보기';
-    more.setAttribute('aria-expanded', on);
+  /* one of the two at a time: opening one closes the other; setTerms(false) closes both */
+  function setTerms(open) {
+    mores.forEach(function (m) {
+      var on = m === open;
+      document.getElementById(m.getAttribute('aria-controls')).hidden = !on;
+      m.textContent = on ? '내용 닫기' : '내용 보기';
+      m.setAttribute('aria-expanded', on);
+    });
     fit();
   }
-  more.addEventListener('click', function () { setTerms(terms.hidden); });
+  mores.forEach(function (m) {
+    m.addEventListener('click', function () { setTerms(m.getAttribute('aria-expanded') === 'true' ? false : m); });
+  });
   window.addEventListener('resize', function () { if (box.open) fit(); });
 
   form.addEventListener('input', function (e) {
@@ -76,7 +83,7 @@
     if (e.target.getAttribute('aria-invalid')) show(e.target.name);
     paint();
   });
-  form.addEventListener('focusout', function (e) { if (names.indexOf(e.target.name) > -1 && e.target.name !== 'agree' && e.target.value) show(e.target.name); });
+  form.addEventListener('focusout', function (e) { if (names.indexOf(e.target.name) > -1 && e.target.type !== 'checkbox' && e.target.value) show(e.target.name); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
@@ -86,7 +93,7 @@
     busy = true; send.disabled = true; send.textContent = '보내는 중입니다'; fail.hidden = true;
     fetch('/api/inquiry', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: id, name: f.name.value, org: f.org.value, phone: f.phone.value, email: f.email.value, message: f.message.value, agree: f.agree.checked, website: f.website.value })
+      body: JSON.stringify({ id: id, name: f.name.value, org: f.org.value, phone: f.phone.value, email: f.email.value, message: f.message.value, agree: f.agree.checked, overseas: f.overseas.checked, website: f.website.value })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); }).then(function () {
       form.reset(); id = ''; setTerms(false);
       done.style.minHeight = form.offsetHeight + 'px'; /* same size as the form it replaces */
