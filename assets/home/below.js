@@ -14,7 +14,7 @@
   /* ---------- pieces ---------- */
   function shell(screen, island) {
     return '<i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i><i class="d-edge"></i>' +
-      '<div class="d-back"><img src="' + IMG + 'wordmark-white.png" alt="" width="800" height="158"></div>' +
+      '<div class="d-back"><img src="' + IMG + 'wordmark-white.webp" alt="" width="800" height="158"></div>' +
       '<div class="d-front"><div class="d-screen">' + screen + '</div>' + (island ? '<span class="d-island"></span>' : '') + '</div>';
   }
   function lpHTML(screen) {
@@ -43,11 +43,11 @@
     el.setAttribute('aria-hidden', 'true');
     var scr, tag, lifts;
     if (kind === 'b') {
-      scr = '<div class="scr"><img src="' + IMG + 'screen-trainer-schedule.png" alt="" width="720" height="1558"></div>';
+      scr = '<div class="scr"><img src="' + IMG + 'screen-trainer-schedule.webp" alt="" width="720" height="1558"></div>';
       tag = '<span data-tag="sched">일정 화면</span>';
       lifts = L_SCHED;
     } else {
-      scr = '<div class="scr scr-owner"><div class="d-bar"><i></i><i></i><i></i><span>PROT Admin</span></div><img src="' + IMG + 'screen-admin-dashboard.png" alt="" width="1440" height="960"></div>';
+      scr = '<div class="scr scr-owner"><div class="d-bar"><i></i><i></i><i></i><span>PROT Admin</span></div><img src="' + IMG + 'screen-admin-dashboard.webp" alt="" width="1440" height="960"></div>';
       tag = '<span data-tag="admin">관리자 웹</span>';
       lifts = L_KPI + L_INQ;
     }
@@ -517,7 +517,7 @@
     initStart(); initTurnStack();
     /* get the screens decoded before they are needed */
     window.addEventListener('load', function () {
-      ['screen-trainer-home.png', 'screen-trainer-schedule.png', 'screen-admin-dashboard.png', 'wordmark-white.png'].forEach(function (n) { var i = new Image(); i.src = IMG + n; if (i.decode) i.decode().catch(function () {}); });
+      ['screen-trainer-home.webp', 'screen-trainer-schedule.webp', 'screen-admin-dashboard.webp', 'wordmark-white.webp'].forEach(function (n) { var i = new Image(); i.src = IMG + n; if (i.decode) i.decode().catch(function () {}); });
     });
   }
 
