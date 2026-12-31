@@ -151,5 +151,5 @@
     if (!window.IntersectionObserver) { seen = true; wake(); return; }
     new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; wake(); }).observe(box);
   };
-  img.src = 'images/wordmark-dark.png';
+  img.src = 'images/wordmark-dark.webp';
 })();

@@ -393,6 +393,8 @@ html .contact .lead { max-width: none; margin: 16px 0 0; text-wrap: balance; fon
 .contact :focus-visible { outline-color: #fff; }
 .ct-list :focus-visible { outline-color: var(--ink); }
 @media (max-width: 374px) { .ct-ic { display: none; } .ct-list { padding-inline: 14px; } .ct-list b { font-size: 15px; } .ct-act a, .ct-act button { min-width: 68px; padding: 0 8px; font-size: 13.5px; } }
+/* phones: the column never grows past the card, and the small line under a number or name may take two lines */
+@media (max-width: 719px) { .ct-in { grid-template-columns: minmax(0, 1fr); } .ct-list p span { white-space: normal; word-break: keep-all; text-wrap: balance; } }
 @media (min-width: 720px) {
   html .section.contact { padding: 108px 0 clamp(40px, 8vh, 80px); }
   .ct-in { width: min(1180px, 100% - 2 * var(--pad)); padding: 56px 20px 20px; border-radius: 40px; }
