@@ -8,6 +8,9 @@
     { "source": "/support/member/index.html", "destination": "/#contact", "permanent": true },
     { "source": "/support/trainer", "destination": "/#contact", "permanent": true },
     { "source": "/support/trainer/", "destination": "/#contact", "permanent": true },
-    { "source": "/support/trainer/index.html", "destination": "/#contact", "permanent": true }
+    { "source": "/support/trainer/index.html", "destination": "/#contact", "permanent": true },
+    { "source": "/pricing", "destination": "/#pricing", "permanent": true },
+    { "source": "/pricing/", "destination": "/#pricing", "permanent": true },
+    { "source": "/pricing/index.html", "destination": "/#pricing", "permanent": true }
   ]
 }
