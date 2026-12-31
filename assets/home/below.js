@@ -336,6 +336,9 @@
         A.el.classList.remove('device--a');
         A.el.style.zIndex = '';
         x.cap.style.opacity = '';
+        cards.forEach(function (c) { c.style.opacity = c.style.transform = ''; });
+        if (tabPill) tabPill.style.transform = tabPill.style.width = '';
+        requestAnimationFrame(syncTurnTabs); /* by then the plain column is laid out */
         gsap.set([rowsT, rowsA], { clearProps: 'color' });
         stage.style.removeProperty('--cw'); stage.style.removeProperty('--chh');
       }
@@ -490,6 +493,16 @@
     };
   }
 
+  function syncTurnTabs() { /* the swipe version: the pressed tab is the card nearest the middle */
+    var list = $('.turn-list'), cards = $$('.turn-card'), tabs = $$('.turn-tabs button');
+    if (!list || root.classList.contains('reel-on')) return;
+    var mid = list.scrollLeft + list.clientWidth / 2, best = 0, bd = 1e9;
+    cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    var end = list.scrollWidth - list.clientWidth; /* on tablets an outer card never reaches the middle: the ends speak for themselves */
+    if (list.scrollLeft <= 1) best = 0; else if (list.scrollLeft >= end - 1) best = cards.length - 1;
+    tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === best ? 'true' : 'false'); });
+  }
+
   function initTurnStack() {
     var list = $('.turn-list'), cards = $$('.turn-card'), tabs = $$('.turn-tabs button');
     if (!list) return;
@@ -506,9 +519,7 @@
       tick = true;
       requestAnimationFrame(function () {
         tick = false;
-        var mid = list.scrollLeft + list.clientWidth / 2, best = 0, bd = 1e9;
-        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-        tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === best ? 'true' : 'false'); });
+        syncTurnTabs();
       });
     }, { passive: true });
   }
