@@ -34,6 +34,7 @@ html.reel-dark-on .rail { --rail: rgba(255, 255, 255, .34); }
 @media (max-width: 899px) { html.dock-on:not(.dock-off) .to-top { bottom: calc(88px + env(safe-area-inset-bottom)); } }  /* above the phone dock */
 .to-top.on, html:not(.js) .to-top { visibility: visible; }
 html:not(.js) .to-top { --top: 1; }
+@media (max-width: 599px) { .site-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }  /* phones: the button rests below the last line, not on the links */
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- first screen: two chevrons run downward until the first scroll ---------- */
